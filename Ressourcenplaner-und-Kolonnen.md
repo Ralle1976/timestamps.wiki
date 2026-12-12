@@ -8,8 +8,10 @@ Dieses Kapitel beschreibt Einsatzplanung, Kolonnensteuerung, Schichtzyklen, den 
 
 ### 1.1 Planungstafel & Kapazitäts-Konfliktprüfung (`/planer`, `/teams`)
 - **Kolonnen (`/teams`):** Beschäftigte werden Kolonnen zugeordnet (im Demo-Seed z. B. *Hochbau Team Nord* unter Markus Weber und *Tiefbau Team Süd* unter Jan Hoffmann). Kolonnenführer sehen und koordinieren ihre eigene Kolonne; Disposition und Projektleitung planen mandantenweit.
-- **Einsatzplaner (`/planer`):** Visuelle Tafel für Mitarbeitende, Kolonnen und Maschinen inklusive gespeicherter Ansichten, Serieneinsätzen (`/api/v1/planung/serien`) und mobiler Mitarbeiter-Bestätigung unter `/meine-termine`.
+- **Einsatzplaner (`/planer`):** Visuelle Tafel für Mitarbeitende, Kolonnen und Maschinen inklusive gespeicherter Ansichten, Serieneinsätzen (`/api/v1/planung/serien`) und mobiler Mitarbeiter-Bestätigung unter `/meine-termine` (heißt im Menü für Mitarbeitende **„Meine Termine“** und erscheint für Admins/Disposition kontextabhängig als **„Team-Termine“**).
 - **Konflikte & Ersatzsuche (`/api/v1/planung/konflikte`):** Erkennt Doppelbelegungen, Urlaubs-/Krankheits-Sperrzeiten, fehlende/abgelaufene Zertifikate (`/zertifikate`) sowie ArbZG-Ruhezeitverletzungen und schlägt freien Ersatz vor (`/eintraege/{id}/ersatz`).
+
+![Ressourcenplaner mit Planungstafel SOLL und Kolonnen-Zuordnung](images/03-ressourcenplaner-kolonnen.png)
 
 ### 1.2 Bidirektionale Arbeitspläne (`/api/v1/arbeitsplaene`)
 - Ermöglicht die wechselseitige Planung sowohl aus **Mitarbeiter-Sicht** als auch aus **Auftrags-Sicht** (`AuftragWorkplanPutRequest` über `mitarbeiter_ids`, Zeitraum, Kolonne und `PlanStatus` wie `ENTWURF`), inklusive Konfliktprüfung und optionaler begründeter Ausnahmefreigabe.
@@ -18,6 +20,16 @@ Dieses Kapitel beschreibt Einsatzplanung, Kolonnensteuerung, Schichtzyklen, den 
 - Stellt für Werkstatt- oder Leitstands-Displays eine streng gefilterte **Whitelist-Ansicht** bereit (`GET /api/v1/planungstafel/monitor/board`).
 - **Datenschutz:** Keine Krankheitsdiagnosen, keine AU-Details und keine Lohn-/Kostensätze — Abwesenheiten erscheinen neutral als *„Abwesend“*.
 - **Authentifizierung:** Über revokierbare Geräte-Tokens (`X-Monitor-Token`, optional mit PIN) oder ein reguläres Backoffice-JWT.
+
+### 1.4 Modulares GPS-Geofencing, OSM-Pin-Picker & Routen-Auswertung
+- **Modulares GPS-Geofencing (`/einstellungen`, `GET /api/v1/gps/policy`):** Pro Mandant optional aktivierbar (`aus`, `optional`, `aussendienst_pflicht`, `immer_pflicht_mit_consent`). Stempelungen werden per Haversine-Distanz gegen den nächstgelegenen aktiven Auftrags-Standort in Zonen bewertet (**Grün** im Zielradius, **Gelb** in der Toleranzzone, **Rot** außerhalb). Ein **Streuungs-Schutz** (*Anti-False-Red*) vergibt bei grober Ortung (z. B. Android Fused Location / WLAN / Desktop-IP über `gps_max_accuracy_m` oder Überschneidung des Genauigkeitskreises mit der Toleranzzone) ehrlich den Status `uncertain_accuracy` statt Falsch-Rot.
+- **OSM-Auftrags-Pin-Picker (`/auftraege`, `GET /api/v1/auftraege/geocode`, `/api/v1/auftraege/{id}/standorte`):** Verwaltung und Disposition hinterlegen pro Auftrag **1..N Standort-Pins** (z. B. *Haupteingang* als Primär-Pin + *Liefertor Hinterhof*) per OpenStreetMap-Nominatim-Adresssuche, Klick/Drag auf der Karte oder Doppelklick zur Positionsübernahme — inklusive optionaler auftragsspezifischer Grün-/Gelb-Radien.
+
+![OpenStreetMap-Auftrags-Pin-Picker mit Grün- und Gelb-Geofence-Zonen](images/04-osm-auftrags-pin-picker.png)
+
+- **OSM-Routen- & Zeitachsen-Viewer (`/auswertung` → Tab *„GPS & Route“*, `GET /api/v1/gps/schicht-auswertung`):** Synchronisierte Ansicht aus chronologischen Schicht-Wegpunkten (Schicht A + B: Kommen, Auftragswechsel, Pause, Gehen) links und OpenStreetMap-Karte rechts mit Luftlinien-Route, Grün-/Gelb-/Rot-Auftragszonen, halbtransparenten Genauigkeitskreisen (`±accuracy_m`) und Fused-Location-Warnhinweis — strikt gefiltert durch Abteilungs-/Kolonnen-RBAC und die mandantenweite Sichtbarkeits-Matrix.
+
+![OpenStreetMap-Routen- und Zeitachsen-Viewer mit chronologischen Wegpunkten](images/05-osm-gps-route-timeline.png)
 
 ---
 
@@ -45,7 +57,7 @@ Dieses Kapitel beschreibt Einsatzplanung, Kolonnensteuerung, Schichtzyklen, den 
 
 TimeStamps trennt **Lohnsatz** (Vergütung), **internen Kostensatz** (Kalkulation), **Verrechnungssatz** (Kundenpreis) und **Zuschlagssatz** — jeweils mit Gültigkeitszeitraum (`gueltig_von` / `gueltig_bis`).
 
-### 3.1 Demo-Seed-Qualifikationen & Stundensätze (`TimeStamps/scripts/demo_seed/qualifikation_saetze.py`)
+### 3.1 Demo-Seed-Qualifikationen & Stundensätze (`zeitralle/scripts/demo_seed/qualifikation_saetze.py`)
 
 Der fiktive Demo-Mandant *Mustermann Bau GmbH* belegt die zeitliche Historisierung mit folgenden 4 Qualifikationen (aktuelles Jahr plus Vorjahressatz `gueltig_von` / `gueltig_bis` Vorjahr für historische Nachkalkulationen):
 

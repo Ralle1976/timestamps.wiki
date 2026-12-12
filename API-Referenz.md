@@ -1,6 +1,6 @@
 # API-Referenz (`/api/v1`)
 
-Die gesamte REST-API von TimeStamps ist unter `/api/v1` gemountet (`TimeStamps/backend/app/api/v1/api.py`). Alle Endpunkte verlangen ein gültiges JWT (`Authorization: Bearer <token>`) außer den expliziten Health-Checks und Kiosk-/Auth-Einstiegspfaden.
+Die gesamte REST-API von TimeStamps ist unter `/api/v1` gemountet (`zeitralle/backend/app/api/v1/api.py`). Alle Endpunkte verlangen ein gültiges JWT (`Authorization: Bearer <token>`) außer den expliziten Health-Checks und Kiosk-/Auth-Einstiegspfaden.
 
 - **OpenAPI / Swagger / ReDoc:** In `development` / `staging` / `test` unter `/api/v1/docs`, `/api/v1/redoc` und `/api/v1/openapi.json` aktiv; in `ENVIRONMENT=production` deaktiviert.
 
@@ -22,6 +22,8 @@ Die gesamte REST-API von TimeStamps ist unter `/api/v1` gemountet (`TimeStamps/b
 | **Regeln, Zeitmodelle & Sätze** | `GET /api/v1/regeln/templates`, `POST /api/v1/regeln/simulate`, `.../zeitmodelle/{id}/versionen`, `/api/v1/saetze/*`, `/api/v1/tarif-slices`, `/api/v1/vier-augen/*`, `/api/v1/nachkalkulation/*`, `/api/v1/milog/status` | 45-Paar-Matrix (`422 RULE_CONFLICT`), Stichtag-Slices, Vier-Augen |
 | **Monatsabschluss, DATEV & GoBD** | `/api/v1/monatsabschluesse/*` (inkl. `/retro-deltas`, `/festgehalt`), `/api/v1/lohn-export/*`, `/api/v1/datev/*`, `GET /api/v1/export/gobd-z1z2z3`, `/api/v1/audit/*` | `CLOSED_GOBD`-Festschreibung, SHA-256-Hash-Chain (`/audit/verify-integrity`) |
 | **ERP-Sync & CSV/Excel-Import** | `POST /api/v1/integrations/orders/{sync,import/vorschau,import}`, `GET .../import/vorlage` | Idempotentes Upsert über `(extern_quelle, extern_id)`; `admin`-JWT |
+| **GPS & OpenStreetMap** | `GET/PUT /api/v1/settings/gps`, `GET /api/v1/gps/policy`, `GET /api/v1/gps/schicht-auswertung`, `GET /api/v1/auftraege/geocode`, `/api/v1/auftraege/{auftrag_id}/standorte` | Modulares Geofencing, Nominatim-Proxy, Mehrfach-Pins & RBAC-Sichtbarkeits-Matrix |
+| **Design & Kunden-Branding** | `GET /api/v1/branding`, `GET/PUT /api/v1/settings/branding` | 5 Branchen-Presets, WCAG-AA-Prüfung (`>= 4,5:1`) & Markenname; `GET /branding` für alle Mandanten-Nutzer, `PUT /settings/branding` nur `admin` |
 | **Compliance & System** | `/api/v1/arbeitsunfaelle/*`, `/api/v1/jarbschg/*`, `/api/v1/gdpr/*`, `/api/v1/data-breach/*`, `/api/v1/branchen/*`, `/api/v1/settings/*`, `/api/v1/cockpit/*`, `/api/v1/inbox/*`, `/api/v1/notifications/*` | SGB VII § 193, Art. 15/33/34 DSGVO |
 
 ---

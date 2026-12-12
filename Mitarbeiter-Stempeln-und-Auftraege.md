@@ -6,7 +6,8 @@ Dieses Kapitel deckt die täglichen Abläufe für Beschäftigte im Feld und im B
 
 ## 1. Anmeldung, Profil & Passkeys (`/login`, `/passwort`)
 
-- **Regulärer Login:** Anmeldung per E-Mail-Adresse und Passwort oder registriertem **WebAuthn-Passkey** (Face ID / Fingerabdruck / Hardware-Token).
+- **Regulärer Login & Multi-Geräte-Passkeys:** Anmeldung per E-Mail-Adresse und Passwort oder registriertem **WebAuthn-Passkey** (Face ID / Fingerabdruck / Hardware-Token). Pro Mitarbeiter lassen sich unter `/passwort` **mehrere Geräte parallel** hinterlegen, nutzen und einzeln verwalten (z. B. Firmenhandy, privates Smartphone, Tablet, Laptop oder **Windows Hello**); auf dem Server liegt nur der öffentliche kryptografische Schlüssel.
+- **Live-Demo-Sandbox-Erklärungsbadge (`DEMO_MODE=true`):** Im Demo-Betrieb zeigt das obere Hinweis-Banner per Vergleichs-Badge transparent den Unterschied zwischen der öffentlichen **Geteilten Demo** (*Mustermann Bau GmbH*, stündlicher Reset) und der per 1-Klick startbaren **Eigenen 60-Min.-Sandbox** (isolierte Testkopie nur für die aktuelle Sitzung).
 - **Pflicht-2FA (TOTP):** Ist mandantenweit eine rollenbasierte 2FA-Pflicht aktiv, liefert `/api/v1/auth/login` eine 5-Minuten-Challenge (`totp`, `passkey` oder `setup_required`) inklusive Einmal-Recovery-Codes.
 - **Profil & Sprache:** Unter `/passwort` verwalten Mitarbeitende ihr Passwort, Passkeys, Web-Push-Benachrichtigungen sowie die Sprache der Oberfläche (6 Sprachen inkl. RTL-Unterstützung).
 - **Getrenntes Admin-Portal:** Konten der Rolle `admin` melden sich bei aktivem `ADMIN_LOGIN_SEPARATE=true` ausschließlich über `/admin/login` an (`/auth/login` verweist Admins mit `403 admin_portal_required`).
@@ -19,13 +20,17 @@ Dieses Kapitel deckt die täglichen Abläufe für Beschäftigte im Feld und im B
 1. Aktuellen **Auftrag** oder die **Kolonne** bei Bedarf auswählen.
 2. **Kommen** (`typ: "kommen"`), **Pause Start** (`pause_start`), **Pause Ende** (`pause_ende`), **Dienstgang** (`dienstgang`) oder **Gehen** (`gehen`) buchen.
 3. **Server-Zeitstempel & Zeitzone:** Die gültige Buchungszeit vergibt der Server; bei Auslands- oder Baustelleneinsätzen außerhalb der Stammzeitzone wird `event_timezone` mitgeführt.
-4. **GPS-Einwilligung (DSGVO):** Wird eine Position (`gps_lat`, `gps_lng`) gesendet, speichert das Backend `gps_consent` und `gps_zweck` in derselben DB-Transaktion. Ohne ausdrückliche Einwilligung antwortet der Endpunkt mit `422`.
+4. **GPS-Einwilligung (DSGVO Opt-in & Widerruf):** Bei aktiviertem GPS-Add-on fragt beim Stempeln ein nicht-blockierender Einwilligungs-Dialog (`GpsConsentModal`) mit Plattform-Hilfe (iOS Safari, Android Chrome, Desktop) nach der Standortfreigabe (*„Standort teilen & stempeln“* vs. *„Ohne Standort stempeln“*). Koordinaten werden ausschließlich im Stempelmoment erfasst (kein Hintergrund-Tracking) und zusammen mit `gps_consent` und `gps_zweck` transaktional protokolliert; ohne ausdrückliche Einwilligung liefert der Endpunkt bei übermittelten Koordinaten `422`. Mitarbeitende können ihre Einwilligung jederzeit direkt an der Stempeluhr über **„Pausieren“ / „Aktivieren“** widerrufen bzw. wieder erteilen und ihre Consent-Historie über die DSGVO-Selbstauskunft (`gps_consent`) einsehen.
+
+![Mobile Live-Stempeluhr mit Einsatz-Zeitzone und Auftragsbuchung](images/01-mitarbeiter-smartphone-stempeln.png)
+
+![DSGVO-GPS-Einwilligungsdialog beim mobilen Stempeln](images/02-dsgvo-gps-einwilligung.png)
 
 ### 2.2 Stationäres Kiosk-Terminal (`/kiosk`)
 - Gedacht für gemeinsame Werkstatt- oder Baustellen-Tablets ohne persönliches Passwort-Login.
 - Authentifizierung per **4-stelliger PIN** oder **QR-/Badge-Code** (`POST /api/v1/kiosk/session`), die eine auf 5 Minuten begrenzte Terminal-Sitzung zum Stempeln von Kommen/Pause/Gehen und zur Auftragsauswahl öffnet.
 
-### 2.3 Offline-PWA (`TimeStamps-offline`)
+### 2.3 Offline-PWA (`zeitralle-offline`)
 - Bei fehlender Netzverbindung landen Stempelungen, Notiz-Updates, Stornos und Auftragsbuchungen in einer lokalen **IndexedDB-Warteschlange (*Outbox*)**.
 - Sobald Netz anliegt, überträgt die Sync-Engine alle Buchungen streng chronologisch (**FIFO**) samt lokalem Ereigniszeitstempel (`occurred_at_utc`) und `event_timezone`. Der Server protokolliert zusätzlich `server_received_at_utc` für die GoBD-Nachvollziehbarkeit.
 - Lehnt der Server eine nachgereichte Buchung fachlich ab (`409` festgeschriebener Monat, `422` Regelverstoß), bleibt sie als sichtbarer **Konflikt** erhalten und geht nie stillschweigend verloren.
@@ -39,6 +44,8 @@ Dieses Kapitel deckt die täglichen Abläufe für Beschäftigte im Feld und im B
 - **Zwei-Ebenen-Notizen:**
   - `intern_notiz`: ausschließlich betriebsintern sichtbar (z. B. Kran-Standzeit, Materialengpass).
   - `kunden_leistungsbeschreibung`: für Kundennachweise und digitale Regieberichte bestimmt.
+
+![Smartphone-Ansicht der 1-Klick-Auftragsbuchung für Einzel-, Kolonnen- und Multikolonnen-Aufträge](images/01b-mitarbeiter-smartphone-auftraege.png)
 
 ### 3.2 Auftrags-Bauakte & DSGVO-Foto-Schwärzung (`/auftraege/:orderId`)
 - Bündelt chronologische Baustellen-Nachrichten (`intern` / `kundenrelevant`), Fotos und Dokumente (JPEG, PNG, WebP, PDF) mit Magic-Byte-Prüfung und automatischem **EXIF-Metadaten-Stripping**.

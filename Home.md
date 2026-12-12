@@ -1,6 +1,6 @@
 # TimeStamps — Benutzer-, Admin- & Technik-Wiki
 
-**TimeStamps** ist eine selbstgehostete, mandantenfähige (Multi-Tenant) Software für Arbeitszeiterfassung, Auftrags- und Leistungsbuchung sowie Einsatz- und Schichtplanung mit GoBD-konformer Protokollierung (unveränderliche SHA-256-Audit-Hash-Chain und Storno-Prinzip), serverseitigem ArbZG-/JArbSchG-/MiLoG-Schutz, DATEV-/Betriebsprüfungs-Exporten, Urlaubs- und Bundesland-Feiertagsrechner, Kiosk-Terminal und Offline-PWA.
+**TimeStamps** ist eine selbstgehostete, mandantenfähige (Multi-Tenant) Software für Arbeitszeiterfassung, Auftrags- und Leistungsbuchung sowie Einsatz- und Schichtplanung mit GoBD-konformer Protokollierung (unveränderliche SHA-256-Audit-Hash-Chain und Storno-Prinzip), serverseitigem ArbZG-/JArbSchG-/MiLoG-Schutz, DATEV-/Betriebsprüfungs-Exporten, Urlaubs- und Bundesland-Feiertagsrechner, Kiosk-Terminal, Offline-PWA, **mandantenweitem Design- & Kunden-Branding** (5 Branchen-Presets + WCAG-AA-Akzentfarbe + Hell/Dunkel-Modus) sowie einem **modularen GPS- & OpenStreetMap-Add-on** (Geofencing, Auftrags-Pins, Routen-Auswertung).
 
 Veröffentlicht unter der **Elastic License 2.0 (ELv2)**: kostenfrei für den internen Eigenbetrieb auf eigener Infrastruktur; ein Weiterverkauf als gehosteter SaaS-Dienst für Dritte bedarf einer gesonderten Lizenzvereinbarung.
 
@@ -24,7 +24,9 @@ Veröffentlicht unter der **Elastic License 2.0 (ELv2)**: kostenfrei für den in
 | **Säule A — Reine Zeiterfassung** | Arbeitszeit, Pausen, ArbZG-Konformität, Urlaub, Krankmeldung, Lohnabschluss | `/time-tracking`, `/dashboard`, `/stundenzettel`, `/kiosk`, `/antraege`, `/korrekturen`, `/monatsabschluss` | Beschäftigte, Lohnbuchhaltung, Betriebsprüfung |
 | **Säule B — Aufträge & Ressourcenplanung** | Auftrags-/Leistungsbuchung, Bauakte, Regieberichte, Einsatztafel, Schichtzyklen, Nachkalkulation | `/auftraege`, `/auftraege/:orderId`, `/regieberichte`, `/planer`, `/schichtplan`, `/saetze` | Kolonnenführung, Disposition, Projektleitung, Controlling |
 
-Über **Branchen-Presets** (`bau_handwerk`, `buero_agentur`, `einzelbetrieb`, `industrie_schicht`, `gastro_pflege`) passt ein Mandant die sichtbaren Module an seinen Betrieb an. Gesetzliche Pflichtregeln (ArbZG §§ 3, 4, 5, § 3b EStG, JArbSchG, MiLoG) bleiben in jedem Preset aktiv und sind nicht abschaltbar.
+Über **Branchen-Presets** (`bau_handwerk`, `buero_agentur`, `einzelbetrieb`, `industrie_schicht`, `gastro_pflege`) passt ein Mandant die sichtbaren Module an seinen Betrieb an. Über den **Design- & Kundenbranding-Umschalter** (`/einstellungen`) lassen sich zudem 5 Farbschema-Vorlagen, eine optionale eigene Akzentfarbe (WCAG AA `>= 4,5:1`), der Markenname im Header sowie Hell-/Dunkel-Modus mandantenweit konfigurieren. Gesetzliche Pflichtregeln (ArbZG §§ 3, 4, 5, § 3b EStG, JArbSchG, MiLoG) bleiben in jedem Preset aktiv und sind nicht abschaltbar.
+
+Ergänzend lässt sich das **modulare GPS- & OpenStreetMap-Add-on** pro Mandant aktivieren: Aufträge erhalten georeferenzierte OSM-Standort-Pins mit Grün-/Gelb-/Rot-Geofence-Radien, Stempelvorgänge nutzen ein freiwilliges DSGVO-Opt-in mit jederzeit möglichem Widerruf/Pausieren und die Auswertung (`/auswertung` → *GPS & Route*) visualisiert Wegpunkte mit Streuungsschutz unter strikter Rollen-Sichtbarkeits-Matrix.
 
 ---
 
@@ -44,8 +46,10 @@ Veröffentlicht unter der **Elastic License 2.0 (ELv2)**: kostenfrei für den in
 
 Im isolierten Demo-Betrieb stellt TimeStamps den vollständig fiktiven Mandanten **„Mustermann Bau GmbH“** (`slug: mustermann-bau`) mit **9 fiktiven Rollen-Konten**, **2 Kolonnen** (*Hochbau Team Nord*, *Tiefbau Team Süd*), **3 Bauaufträgen** (`AUF-2026-01` bis `AUF-2026-03`), 10-Tage- bzw. 1-Jahres-Zeitreihen, 4 Qualifikationen mit Vorjahres- und aktuellen Stundensätzen, Zeitmodellen, Bauakte inkl. geschwärztem Foto und Audit-Hash-Chain bereit.
 
-- **Per-Session-Sandbox:** Über `POST /api/v1/auth/demo-sandbox` erhält jeder Besucher in `< 300 ms` eine eigene Mandanten-Kopie (HMAC-signiertes `HttpOnly`-Cookie, 60 Min. Laufzeit, max. 50 parallele Sandboxes, abgesichert per PostgreSQL-RLS).
+- **Per-Session-Sandbox & Vergleichs-Badge:** Ein erklärendes Banner-Badge unterscheidet transparent zwischen der öffentlichen **Geteilten Demo** (stündlicher Reset) und der isolierten **Eigenen 60-Min.-Sandbox**. Über `POST /api/v1/auth/demo-sandbox` erhält jeder Besucher in `< 300 ms` eine eigene Mandanten-Kopie (HMAC-signiertes `HttpOnly`-Cookie, 60 Min. Laufzeit, max. 50 parallele Sandboxes, abgesichert per PostgreSQL-RLS).
 - **1-Klick-Rollen-Login:** Im Quellcode sind keine Klartext-Passwörter hinterlegt; Tester melden sich im Demo-UI per 1-Klick-Rollen-Button an (`POST /api/v1/auth/demo-login`). Im Produktivbetrieb (`ENVIRONMENT=production` bzw. `DEMO_MODE=false`) liefern alle Demo-Endpunkte `404` und `seed_demo.py` bricht hart ab.
+
+![Verwaltungs-Cockpit und Private-Sandbox-Banner im Demo-Modus](images/00-home-cockpit-demo.png)
 
 ---
 

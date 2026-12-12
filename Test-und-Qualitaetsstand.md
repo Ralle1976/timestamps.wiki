@@ -13,15 +13,15 @@ Dieses Dokument gibt den tatsächlichen, nachweislich gelaufenen Prüf- und Reif
 
 ## 2. Verifizierte Prüfbefehle & gemessene Ergebnisse
 
-### 2.1 Backend (`TimeStamps/backend`)
+### 2.1 Backend (`zeitralle/backend`)
 ```sh
 python -m tests.contract_check
 pytest tests/unit/ tests/compatibility/ -o addopts= -p no:cacheprovider
 ```
-- **Dokumentierter Stand (`docs/QA_DEMO_HILFE_REPORT.md`):** `pytest` lief mit **818 passed**, **70 skipped** (explizit datenbank-, Redis- oder POSIX-gebundene Integrations-Checks), **2 deselected**, **0 failed**.
-- Abgedeckte Bereiche umfassen u. a. `DEMO_MODE`-Isolation (`password-reset-confirm` → `403`, `seed_demo.py` Produktions-Guard), ArbZG-/§ 3b-Berechnungen, 45-Paar-Regel-Matrix, GoBD-Soft-Storno, Hash-Chain-Integrität, `event_timezone`-Verarbeitung, IDOR-/Abteilungs-RBAC-Härtung sowie Gegenvorschläge.
+- **Aktueller Stand (`feat/timestamps-ui-theme`):** **2009 Backend-Tests** sowie **370 mounted modules** (aufbauend auf dem Basisstand aus `docs/QA_DEMO_HILFE_REPORT.md` mit **818 passed**, **70 skipped** datenbank-/Redis-/POSIX-gebundenen Integrations-Checks, **2 deselected**, **0 failed**).
+- Abgedeckte Bereiche umfassen u. a. `DEMO_MODE`-Isolation (`password-reset-confirm` → `403`, `seed_demo.py` Produktions-Guard), Mandanten-Branding & WCAG-AA-Kontrastprüfung, GPS-/OSM-Geofencing & RBAC-Redaction, ArbZG-/§ 3b-Berechnungen, 45-Paar-Regel-Matrix, GoBD-Soft-Storno, Hash-Chain-Integrität, `event_timezone`-Verarbeitung, IDOR-/Abteilungs-RBAC-Härtung sowie Gegenvorschläge.
 
-### 2.2 Frontend (`TimeStamps/frontend`)
+### 2.2 Frontend (`zeitralle/frontend`)
 ```sh
 npm ci
 npm run lint          # eslint --max-warnings 0
@@ -29,7 +29,7 @@ npx tsc --noEmit      # TypeScript strict
 npm run test:run      # Vitest Unit-Suite
 npm run build         # vite build + scripts/check-css.mjs
 ```
-- **Gemessene Ergebnisse:** `tsc --noEmit` (0 Fehler), `eslint --max-warnings 0` (0 Warnungen), `vitest` (**10 Testdateien, 56 Tests passed**), `vite build` + CSS-Bundle-Check (`check-css.mjs`) grün.
+- **Gemessene Ergebnisse (`feat/timestamps-ui-theme`):** `tsc --noEmit` (0 Fehler), `eslint --max-warnings 0` (0 Warnungen), `vitest` (**223 Frontend-Vitest-Tests** bestanden, erweitert gegenüber dem Basisstand von 10 Testdateien / 56 Tests), `vite build` + CSS-Bundle-Check (`check-css.mjs`) grün.
 
 ### 2.3 Playwright Visual- & Interaktions-Proof (`1280×720` & `390×844`)
 - Geprüft auf Desktop (`1280×720`) und Mobile (`390×844`) ohne horizontale Überläufe (`scrollWidth === clientWidth`) und ohne JS-Page-Errors:
@@ -39,7 +39,7 @@ npm run build         # vite build + scripts/check-css.mjs
 
 ### 2.4 Zero-Leak-Hygiene-Gate
 ```sh
-python TimeStamps/scripts/check_zero_leak.py --mode all --fail-on-findings
+python zeitralle/scripts/check_zero_leak.py --mode all --fail-on-findings
 ```
 - Erzwingt im Clean-Room-Export `Ralle1976/timestamps` Freiheit von Secrets, privaten IP-Adressen, internen Hostnamen und absoluten lokalen Rechnerpfaden.
 

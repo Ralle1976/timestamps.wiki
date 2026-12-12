@@ -34,6 +34,27 @@ Die Berechtigungsprüfung erfolgt serverseitig über `MitarbeiterRolle` und die 
   2. Wiedereröffnung abgeschlossener Exportzeiträume (`export_wiedereroeffnung`)
   3. Admin-MFA-Resets (`mfa_reset`)
 - **Branchen-Presets (`/einstellungen/branchen`):** Wahl aus `bau_handwerk`, `buero_agentur`, `einzelbetrieb`, `industrie_schicht`, `gastro_pflege` oder gezielte Modul-Flags (`PUT /api/v1/branchen/flags`).
+- **Mandanten-Theme- & Kundenbranding-Umschalter (`/einstellungen`):**
+  - **5 kuratierte Branchen-Presets:** `bau_orange` (*Bau-Orange*), `industrie_blau` (*Industrie-Blau*), `buero_smaragd` (*Büro-Smaragd*), `obsidian_gold` (*Obsidian-Gold*) und `alpin_graphit` (*Alpin-Graphit*).
+  - **Optionale Markenfarbe & WCAG-AA-Kontrastprüfung:** Eigene Akzentfarbe (`#RRGGBB`) per Farbwähler oder Hex-Eingabe — sowohl Frontend als auch Backend prüfen vor dem Speichern das Kontrastverhältnis auf Weiß (`>= 4,5:1` nach WCAG AA; darunter blockiert `422`).
+  - **Markenname, Hell/Dunkel-Modus & Live-Vorschau:** Optionaler individueller Firmenname im Header (`brand_name_override`, max. 64 Zeichen, Standard `TimeStamps`), Umschalter zwischen *Hell (Tageslicht)* und *Dunkel (Nachtschicht)* sowie sofortige Live-Vorschau mit *„Vorschau verwerfen“* vor der mandantenweiten Speicherung (protokolliert im Audit-Log unter `branding_aktualisiert`).
+  - **API:** `GET /api/v1/branding` (für alle authentifizierten Mandanten-Nutzer zum Laden des aktiven Themes) sowie `GET/PUT /api/v1/settings/branding` (`admin`).
+
+![Mandanten-Theme- und Kundenbranding-Umschalter mit Branchen-Presets, WCAG-AA-Kontrastprüfung und Team-Termine-Navigation](images/06-admin-mandanten-theme.png)
+- **Modulares GPS- & OpenStreetMap-Add-on (`/einstellungen`, `GET/PUT /api/v1/settings/gps`):**
+  - Aktivierungsschalter (`gps_addon_aktiv`), Erfassungs-Modus (`aus`, `optional`, `aussendienst_pflicht`, `immer_pflicht_mit_consent`), Standard-Radien (Grün/Gelb/Rot), Anti-False-Red-Genauigkeitsschwelle (`gps_max_accuracy_m`, Standard `150 m`) und DSGVO-Aufbewahrungsfrist (`gps_retention_days`, 7–3650 Tage).
+  - **RBAC-GPS-Sichtbarkeitsmatrix:** Vier mandantenweite Schalter steuern in Kombination mit der Abteilungs-/Kolonnen-Isolation, wer Karten und Koordinaten in der Auswertung einsehen darf:
+
+| Matrix-Flag | Zielrollen | Sichtbarkeits-Scope |
+|---|---|---|
+| `gps_sichtbar_admin` | `admin` | Mandantenweit alle Mitarbeitenden |
+| `gps_sichtbar_zentral_hr` | `pruefer_readonly`, mandantenweite `sachbearbeiter_lohn` | Mandantenweit (nur lesend) |
+| `gps_sichtbar_abteilungsleiter` | `disponent`, `projektleiter`, `kolonnenführer`, bereichsbezogene `sachbearbeiter_lohn` | Strikt auf eigene Abteilung / Kolonne begrenzt |
+| `gps_sichtbar_mitarbeiter_eigene` | `mitarbeiter` (und eigene Stempel) | Ausschließlich eigene Stempel-Karten; fremde Koordinaten strikt gesperrt |
+
+  Ist die Sichtbarkeit für eine Rolle deaktiviert, maskiert das Backend Koordinaten, Karte und Distanzen serverseitig (`gps_redacted: true`), während Arbeitszeiten und Statuswerte erhalten bleiben.
+
+![GPS- und OpenStreetMap-Einstellungen mit Radien-Vorschau und 4-Rollen-Sichtbarkeitsmatrix](images/07-admin-gps-rollenmatrix.png)
 - **SMTP & Geheimnisschutz:** SMTP-Passwörter werden über `SETTINGS_ENCRYPTION_KEY` **Fernet-verschlüsselt** gespeichert; `SMTP_ALLOW_PRIVATE_HOSTS=false` schützt im Standard gegen SSRF auf interne Netzziele.
 - **Feiertage nach Bundesland & Betriebsferien (`/api/v1/arbeitszeitkalender`):** Importiert gesetzliche Feiertage für alle **16 deutschen Bundesländer** und verwaltet Betriebsferien sowie Soll-Arbeitszeitkalender.
 
