@@ -23,7 +23,7 @@ Die Berechtigungsprüfung erfolgt serverseitig über `MitarbeiterRolle` und die 
 - **Abteilungs- & Kolonnen-Isolation:** Feldrollen und Abteilungs-/Kolonnen-Verantwortliche sehen ausschließlich die Beschäftigten, Anträge und Bauakten ihrer eigenen Kolonne/Abteilung; Mandanten-Grenzen (`tenant_id`) werden bei jedem Query durchgesetzt (Cross-Tenant liefert `404`).
 - **Strikte DSGVO-Export-Sperre:** Personenbezogene Sammel-Exporte (CSV, PDF, DATEV, GoBD) sind für `mitarbeiter` und `kolonnenführer` sowohl in der UI als auch im Backend gesperrt.
 
-*(Hinweis zum Enterprise-Zielmodell in `docs/RBAC_MATRIX.md`: Für die weitere Enterprise-Ausbaustufe ist zusätzlich eine entkoppelte 3-stufige Freigabekette aus `stempel_pruefer` → `freigeber` → `lohn_uebertraeger` inkl. `erfasst_eigene_zeit` als Rechtebündel spezifiziert; siehe [[Test- & Qualitätsstand|Test-und-Qualitaetsstand]].)*
+*(Hinweis zum Enterprise-Zielmodell in `docs/RBAC_MATRIX.md`: Für die weitere Enterprise-Ausbaustufe ist zusätzlich eine entkoppelte 3-stufige Freigabekette aus `stempel_pruefer` → `freigeber` → `lohn_uebertraeger` inkl. `erfasst_eigene_zeit` als Rechtebündel spezifiziert; siehe [Test- & Qualitätsstand](Test-und-Qualitaetsstand).)*
 
 ---
 

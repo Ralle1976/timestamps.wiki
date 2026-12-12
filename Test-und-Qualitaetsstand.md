@@ -1,6 +1,6 @@
 # Test- & Qualitätsstand
 
-Dieses Dokument gibt den tatsächlichen, nachweislich gelaufenen Prüf- und Reifegrad von ZeitRalle wieder — ohne geschönte Behauptungen.
+Dieses Dokument gibt den tatsächlichen, nachweislich gelaufenen Prüf- und Reifegrad von TimeStamps wieder — ohne geschönte Behauptungen.
 
 ---
 
@@ -13,7 +13,7 @@ Dieses Dokument gibt den tatsächlichen, nachweislich gelaufenen Prüf- und Reif
 
 ## 2. Verifizierte Prüfbefehle & gemessene Ergebnisse
 
-### 2.1 Backend (`zeitralle/backend`)
+### 2.1 Backend (`TimeStamps/backend`)
 ```sh
 python -m tests.contract_check
 pytest tests/unit/ tests/compatibility/ -o addopts= -p no:cacheprovider
@@ -21,7 +21,7 @@ pytest tests/unit/ tests/compatibility/ -o addopts= -p no:cacheprovider
 - **Dokumentierter Stand (`docs/QA_DEMO_HILFE_REPORT.md`):** `pytest` lief mit **818 passed**, **70 skipped** (explizit datenbank-, Redis- oder POSIX-gebundene Integrations-Checks), **2 deselected**, **0 failed**.
 - Abgedeckte Bereiche umfassen u. a. `DEMO_MODE`-Isolation (`password-reset-confirm` → `403`, `seed_demo.py` Produktions-Guard), ArbZG-/§ 3b-Berechnungen, 45-Paar-Regel-Matrix, GoBD-Soft-Storno, Hash-Chain-Integrität, `event_timezone`-Verarbeitung, IDOR-/Abteilungs-RBAC-Härtung sowie Gegenvorschläge.
 
-### 2.2 Frontend (`zeitralle/frontend`)
+### 2.2 Frontend (`TimeStamps/frontend`)
 ```sh
 npm ci
 npm run lint          # eslint --max-warnings 0
@@ -39,9 +39,9 @@ npm run build         # vite build + scripts/check-css.mjs
 
 ### 2.4 Zero-Leak-Hygiene-Gate
 ```sh
-python zeitralle/scripts/check_zero_leak.py --mode all --fail-on-findings
+python TimeStamps/scripts/check_zero_leak.py --mode all --fail-on-findings
 ```
-- Erzwingt im Clean-Room-Export `Ralle1976/zeitralle` Freiheit von Secrets, privaten IP-Adressen, internen Hostnamen und absoluten lokalen Rechnerpfaden.
+- Erzwingt im Clean-Room-Export `Ralle1976/timestamps` Freiheit von Secrets, privaten IP-Adressen, internen Hostnamen und absoluten lokalen Rechnerpfaden.
 
 ---
 

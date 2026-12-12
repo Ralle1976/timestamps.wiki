@@ -1,6 +1,6 @@
-# ZeitRalle — Benutzer-, Admin- & Technik-Wiki
+# TimeStamps — Benutzer-, Admin- & Technik-Wiki
 
-**ZeitRalle** ist eine selbstgehostete, mandantenfähige (Multi-Tenant) Software für Arbeitszeiterfassung, Auftrags- und Leistungsbuchung sowie Einsatz- und Schichtplanung mit GoBD-konformer Protokollierung (unveränderliche SHA-256-Audit-Hash-Chain und Storno-Prinzip), serverseitigem ArbZG-/JArbSchG-/MiLoG-Schutz, DATEV-/Betriebsprüfungs-Exporten, Urlaubs- und Bundesland-Feiertagsrechner, Kiosk-Terminal und Offline-PWA.
+**TimeStamps** ist eine selbstgehostete, mandantenfähige (Multi-Tenant) Software für Arbeitszeiterfassung, Auftrags- und Leistungsbuchung sowie Einsatz- und Schichtplanung mit GoBD-konformer Protokollierung (unveränderliche SHA-256-Audit-Hash-Chain und Storno-Prinzip), serverseitigem ArbZG-/JArbSchG-/MiLoG-Schutz, DATEV-/Betriebsprüfungs-Exporten, Urlaubs- und Bundesland-Feiertagsrechner, Kiosk-Terminal und Offline-PWA.
 
 Veröffentlicht unter der **Elastic License 2.0 (ELv2)**: kostenfrei für den internen Eigenbetrieb auf eigener Infrastruktur; ein Weiterverkauf als gehosteter SaaS-Dienst für Dritte bedarf einer gesonderten Lizenzvereinbarung.
 
@@ -9,7 +9,7 @@ Veröffentlicht unter der **Elastic License 2.0 (ELv2)**: kostenfrei für den in
 ## Ehrlicher Entwicklungs-, Test- & Reifegrad-Hinweis
 
 > **Stand vor produktivem Einsatz:**
-> ZeitRalle wird seit **November 2025** aktiv entwickelt (erster Commit **17.11.2025**, **320 Entwicklungs-Commits** über 12 Monate bis zum Clean-Room-Export im Dezember 2026).
+> TimeStamps wird seit **November 2025** aktiv entwickelt (erster Commit **17.11.2025**, **320 Entwicklungs-Commits** über 12 Monate bis zum Clean-Room-Export im Dezember 2026).
 >
 > Alle bisherigen Prüfungen erfolgten **ausschließlich codeseitig und automatisiert** in Entwicklungs- und isolierten Demo-Umgebungen (Unit-, Security- und Kompatibilitätstests, Router-/Service-/Repo-Vertragstests, Alembic-Migrationsproben, Zero-Leak-Scans sowie Headless-Playwright- und Demo-Smoke-Tests).
 >
@@ -42,7 +42,7 @@ Veröffentlicht unter der **Elastic License 2.0 (ELv2)**: kostenfrei für den in
 
 ## Demo-Modus (`DEMO_MODE=true`)
 
-Im isolierten Demo-Betrieb stellt ZeitRalle den vollständig fiktiven Mandanten **„Mustermann Bau GmbH“** (`slug: mustermann-bau`) mit **9 fiktiven Rollen-Konten**, **2 Kolonnen** (*Hochbau Team Nord*, *Tiefbau Team Süd*), **3 Bauaufträgen** (`AUF-2026-01` bis `AUF-2026-03`), 10-Tage- bzw. 1-Jahres-Zeitreihen, 4 Qualifikationen mit Vorjahres- und aktuellen Stundensätzen, Zeitmodellen, Bauakte inkl. geschwärztem Foto und Audit-Hash-Chain bereit.
+Im isolierten Demo-Betrieb stellt TimeStamps den vollständig fiktiven Mandanten **„Mustermann Bau GmbH“** (`slug: mustermann-bau`) mit **9 fiktiven Rollen-Konten**, **2 Kolonnen** (*Hochbau Team Nord*, *Tiefbau Team Süd*), **3 Bauaufträgen** (`AUF-2026-01` bis `AUF-2026-03`), 10-Tage- bzw. 1-Jahres-Zeitreihen, 4 Qualifikationen mit Vorjahres- und aktuellen Stundensätzen, Zeitmodellen, Bauakte inkl. geschwärztem Foto und Audit-Hash-Chain bereit.
 
 - **Per-Session-Sandbox:** Über `POST /api/v1/auth/demo-sandbox` erhält jeder Besucher in `< 300 ms` eine eigene Mandanten-Kopie (HMAC-signiertes `HttpOnly`-Cookie, 60 Min. Laufzeit, max. 50 parallele Sandboxes, abgesichert per PostgreSQL-RLS).
 - **1-Klick-Rollen-Login:** Im Quellcode sind keine Klartext-Passwörter hinterlegt; Tester melden sich im Demo-UI per 1-Klick-Rollen-Button an (`POST /api/v1/auth/demo-login`). Im Produktivbetrieb (`ENVIRONMENT=production` bzw. `DEMO_MODE=false`) liefern alle Demo-Endpunkte `404` und `seed_demo.py` bricht hart ab.
@@ -51,9 +51,9 @@ Im isolierten Demo-Betrieb stellt ZeitRalle den vollständig fiktiven Mandanten 
 
 ## Wiki-Navigation
 
-- [[Mitarbeiter, Stempeln & Aufträge|Mitarbeiter-Stempeln-und-Auftraege]]
-- [[Ressourcenplaner, Kolonnen & Sätze|Ressourcenplaner-und-Kolonnen]]
-- [[Administration, Rechte & Mandanten|Administration-Rechte-und-Mandanten]]
-- [[API-Referenz|API-Referenz]]
-- [[Self-Hosting & Installation|Self-Hosting-und-Installation]]
-- [[Test- & Qualitätsstand|Test-und-Qualitaetsstand]]
+- [Mitarbeiter, Stempeln & Aufträge](Mitarbeiter-Stempeln-und-Auftraege)
+- [Ressourcenplaner, Kolonnen & Sätze](Ressourcenplaner-und-Kolonnen)
+- [Administration, Rechte & Mandanten](Administration-Rechte-und-Mandanten)
+- [API-Referenz](API-Referenz)
+- [Self-Hosting & Installation](Self-Hosting-und-Installation)
+- [Test- & Qualitätsstand](Test-und-Qualitaetsstand)

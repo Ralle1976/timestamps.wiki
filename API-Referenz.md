@@ -1,6 +1,6 @@
 # API-Referenz (`/api/v1`)
 
-Die gesamte REST-API von ZeitRalle ist unter `/api/v1` gemountet (`zeitralle/backend/app/api/v1/api.py`). Alle Endpunkte verlangen ein gültiges JWT (`Authorization: Bearer <token>`) außer den expliziten Health-Checks und Kiosk-/Auth-Einstiegspfaden.
+Die gesamte REST-API von TimeStamps ist unter `/api/v1` gemountet (`TimeStamps/backend/app/api/v1/api.py`). Alle Endpunkte verlangen ein gültiges JWT (`Authorization: Bearer <token>`) außer den expliziten Health-Checks und Kiosk-/Auth-Einstiegspfaden.
 
 - **OpenAPI / Swagger / ReDoc:** In `development` / `staging` / `test` unter `/api/v1/docs`, `/api/v1/redoc` und `/api/v1/openapi.json` aktiv; in `ENVIRONMENT=production` deaktiviert.
 
