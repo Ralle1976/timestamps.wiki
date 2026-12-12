@@ -1,0 +1,57 @@
+# Administration, Rechte & Mandanten
+
+Dieses Kapitel fasst das Rollen- und Berechtigungsmodell (RBAC), Compliance-Workflows (GoBD, ArbZG, JArbSchG, SGB VII, DSGVO), den Bundesland-Feiertagsrechner sowie den 3-stufigen Monatsabschluss zusammen.
+
+---
+
+## 1. Rollenmodell & Abteilungs-/Kolonnen-RBAC
+
+Die Berechtigungsprüfung erfolgt serverseitig über `MitarbeiterRolle` und die datenbankgestützte Identitätsauflösung — niemals auf Basis vertrauenswürdiger Client-Claims.
+
+### 1.1 Aktive Rollen (`docs/ROLLEN_MATRIX.md` & `docs/HANDBUCH_KOMPLETT.md`)
+
+| Rolle | Bereich | Selbst-Stempeln | Aufträge anlegen | Exporte (DATEV/GoBD/PDF) | Kern-Scope |
+|---|---|---|---|---|---|
+| `mitarbeiter` | Feld | **Ja** | Nein (`403`) | Nein (`403`) | Eigene Stempel, Zeiten, Anträge, Stundenzettel, eigene Auftrags-Bauakten |
+| `kolonnenführer` | Feld | **Ja** | Nein (`403`) | Nein (`403`) | Eigene Zeiten + eigene Kolonne (`/teams`), Einsatzplaner, Regieberichte, Arbeitsunfälle |
+| `disponent` | Backoffice | Optional (Default `false`) | Je Mandant | — | Tages-Cockpit, Inbox, Einsatz- & Kapazitätsplanung, Regieberichte |
+| `projektleiter` | Backoffice | Optional (Default `false`) | Je Mandant | — | Auftrags-, Leistungs- & Bauaktensteuerung, Planung, Arbeitsunfälle |
+| `sachbearbeiter_lohn` | Backoffice | Optional (Default `false`) | Nein | Lohn/DATEV/Abschluss | Lohn-Auswertung, 3-Stufen-Monatsabschluss, Retro-Deltas, Zeitmodelle, Sätze |
+| `pruefer_readonly` | Prüfung | **Strikt Nein** (`403`) | Nein (`403`) | Nur lesen (Audit/Cockpit) | Betriebsprüfung/Revision: alle schreibenden HTTP-Methoden werden mit `403` blockiert |
+| `admin` | Mandanten-Admin | **Strikt Nein** (`403` bei `check_admin_readonly_kein_stempel`) | **Ja** | **Ja** | Vollständige Mandantenverwaltung, Branchen-Presets, Kiosk, Integrationen, Vier-Augen |
+
+- **Abteilungs- & Kolonnen-Isolation:** Feldrollen und Abteilungs-/Kolonnen-Verantwortliche sehen ausschließlich die Beschäftigten, Anträge und Bauakten ihrer eigenen Kolonne/Abteilung; Mandanten-Grenzen (`tenant_id`) werden bei jedem Query durchgesetzt (Cross-Tenant liefert `404`).
+- **Strikte DSGVO-Export-Sperre:** Personenbezogene Sammel-Exporte (CSV, PDF, DATEV, GoBD) sind für `mitarbeiter` und `kolonnenführer` sowohl in der UI als auch im Backend gesperrt.
+
+*(Hinweis zum Enterprise-Zielmodell in `docs/RBAC_MATRIX.md`: Für die weitere Enterprise-Ausbaustufe ist zusätzlich eine entkoppelte 3-stufige Freigabekette aus `stempel_pruefer` → `freigeber` → `lohn_uebertraeger` inkl. `erfasst_eigene_zeit` als Rechtebündel spezifiziert; siehe [[Test- & Qualitätsstand|Test-und-Qualitaetsstand]].)*
+
+---
+
+## 2. Vier-Augen-Prinzip, MFA & Mandanten-Einstellungen (`/einstellungen`)
+
+- **Vier-Augen-Prinzip (`/api/v1/vier-augen/*`):** Ein DB-CHECK (`Anforderer != Freigeber`) erzwingt zwei verschiedene Personen bei:
+  1. Rückwirkenden Satzänderungen (`gueltig_von < heute`)
+  2. Wiedereröffnung abgeschlossener Exportzeiträume (`export_wiedereroeffnung`)
+  3. Admin-MFA-Resets (`mfa_reset`)
+- **Branchen-Presets (`/einstellungen/branchen`):** Wahl aus `bau_handwerk`, `buero_agentur`, `einzelbetrieb`, `industrie_schicht`, `gastro_pflege` oder gezielte Modul-Flags (`PUT /api/v1/branchen/flags`).
+- **SMTP & Geheimnisschutz:** SMTP-Passwörter werden über `SETTINGS_ENCRYPTION_KEY` **Fernet-verschlüsselt** gespeichert; `SMTP_ALLOW_PRIVATE_HOSTS=false` schützt im Standard gegen SSRF auf interne Netzziele.
+- **Feiertage nach Bundesland & Betriebsferien (`/api/v1/arbeitszeitkalender`):** Importiert gesetzliche Feiertage für alle **16 deutschen Bundesländer** und verwaltet Betriebsferien sowie Soll-Arbeitszeitkalender.
+
+---
+
+## 3. 3-Stufen-Monatsabschluss & Retro-Deltas (`/monatsabschluss`)
+
+1. **Stufe 1 — Mitarbeiter-Freigabe (`POST /{jahr}/{monat}/freigabe`):** Beschäftigte bestätigen ihre Monatsstunden inkl. optionalem Kommentar.
+2. **Stufe 2 — Vorgesetzten-Prüfung (`POST /{user_id}/{jahr}/{monat}/pruefung`):** `GET .../checkliste` prüft vorab auf offene Blocker (offene Schichten, fehlende Stempel, offene Anträge/Korrekturen, unbestätigte ArbZG-Verstöße → `409`). ArbZG-Hinweise verlangen eine explizite Kenntnisnahme (`arbzg_bestaetigt: true`).
+3. **Stufe 3 — Lohn-Festschreibung (`POST /{user_id}/{jahr}/{monat}/festschreibung`):** Friert den Monat als **`CLOSED_GOBD`** ein. Nachträgliche Korrekturen verändern niemals den eingefrorenen Monat, sondern erzeugen signierte **Retro-Deltas** (`POST /api/v1/monatsabschluesse/retro-deltas`) im offenen Folgemonat.
+- **Festgehalt-Doppelzahlungsschutz:** `PATCH .../festgehalt` verhindert die versehentliche Doppelvergütung regulärer Sollstunden im Lohnexport.
+
+---
+
+## 4. Audit-Hash-Chain, DATEV, GoBD Z1–Z3 & Compliance
+
+- **Audit-Hash-Chain v2 (`/api/v1/audit/*`):** Jeder relevante Zustandswechsel wird in derselben Datenbank-Transaktion mit `sequence_number`, `previous_hash` und `current_hash` verkettet. `GET /api/v1/audit/verify-integrity` prüft die Kette jederzeit lückenlos auf Manipulationen.
+- **DATEV & Lohn-Export (`/api/v1/lohn-export/*`, `/api/v1/datev/*`):** Dry-Run-Vorschau, festschreibende Export-Läufe mit SHA-256-Prüfsumme und Lohnarten-Mapping, DATEV-Lohnimportdatenservice mit Fernet-verschlüsselten Zugangsdaten und lokaler `pruefe_format()`-Prüfung vor Upload.
+- **GoBD Z1/Z2/Z3 Betriebsprüfungspaket (`GET /api/v1/export/gobd-z1z2z3`):** Erzeugt ein deterministisches ZIP inkl. GDPdU-`index.xml`, `mitarbeiter.csv`, `zeiteintraege_roh.csv`, `monatsabschluesse.csv`, `retro_deltas.csv`, `aenderungshistorie.csv` und SHA-256-`pruefprotokoll.txt` (inkl. CSV-Formel-Injektionsschutz und `Cache-Control: no-store, private`).
+- **Arbeitsunfälle (SGB VII § 193) & JArbSchG:** Erfassung (`/api/v1/arbeitsunfaelle/*`), Überwachung der 3-Tage-BG-Meldefrist, BG-Melde-PDF; medizinische Angaben gelangen niemals in Audit- oder Anwendungslogs.
+- **DSGVO (`/api/v1/gdpr/*`, `/api/v1/data-breach/*`):** Selbstauskunft (`export-my-data`), Löschworkflow unter Wahrung gesetzlicher GoBD-Aufbewahrungsfristen sowie Meldeprozess nach Art. 33/34 DSGVO.

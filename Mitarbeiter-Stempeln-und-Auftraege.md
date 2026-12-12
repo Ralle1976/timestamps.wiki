@@ -1,0 +1,64 @@
+# Mitarbeiter, Stempeln & Aufträge
+
+Dieses Kapitel deckt die täglichen Abläufe für Beschäftigte im Feld und im Büro sowie für die Kolonnenführung ab.
+
+---
+
+## 1. Anmeldung, Profil & Passkeys (`/login`, `/passwort`)
+
+- **Regulärer Login:** Anmeldung per E-Mail-Adresse und Passwort oder registriertem **WebAuthn-Passkey** (Face ID / Fingerabdruck / Hardware-Token).
+- **Pflicht-2FA (TOTP):** Ist mandantenweit eine rollenbasierte 2FA-Pflicht aktiv, liefert `/api/v1/auth/login` eine 5-Minuten-Challenge (`totp`, `passkey` oder `setup_required`) inklusive Einmal-Recovery-Codes.
+- **Profil & Sprache:** Unter `/passwort` verwalten Mitarbeitende ihr Passwort, Passkeys, Web-Push-Benachrichtigungen sowie die Sprache der Oberfläche (6 Sprachen inkl. RTL-Unterstützung).
+- **Getrenntes Admin-Portal:** Konten der Rolle `admin` melden sich bei aktivem `ADMIN_LOGIN_SEPARATE=true` ausschließlich über `/admin/login` an (`/auth/login` verweist Admins mit `403 admin_portal_required`).
+
+---
+
+## 2. Stempeln: Kommen, Pause, Gehen & Kiosk
+
+### 2.1 Live-Stempeluhr (`/time-tracking`, `/dashboard`, mobil `/m/stempeln`)
+1. Aktuellen **Auftrag** oder die **Kolonne** bei Bedarf auswählen.
+2. **Kommen** (`typ: "kommen"`), **Pause Start** (`pause_start`), **Pause Ende** (`pause_ende`), **Dienstgang** (`dienstgang`) oder **Gehen** (`gehen`) buchen.
+3. **Server-Zeitstempel & Zeitzone:** Die gültige Buchungszeit vergibt der Server; bei Auslands- oder Baustelleneinsätzen außerhalb der Stammzeitzone wird `event_timezone` mitgeführt.
+4. **GPS-Einwilligung (DSGVO):** Wird eine Position (`gps_lat`, `gps_lng`) gesendet, speichert das Backend `gps_consent` und `gps_zweck` in derselben DB-Transaktion. Ohne ausdrückliche Einwilligung antwortet der Endpunkt mit `422`.
+
+### 2.2 Stationäres Kiosk-Terminal (`/kiosk`)
+- Gedacht für gemeinsame Werkstatt- oder Baustellen-Tablets ohne persönliches Passwort-Login.
+- Authentifizierung per **4-stelliger PIN** oder **QR-/Badge-Code** (`POST /api/v1/kiosk/session`), die eine auf 5 Minuten begrenzte Terminal-Sitzung zum Stempeln von Kommen/Pause/Gehen und zur Auftragsauswahl öffnet.
+
+### 2.3 Offline-PWA (`zeitralle-offline`)
+- Bei fehlender Netzverbindung landen Stempelungen, Notiz-Updates, Stornos und Auftragsbuchungen in einer lokalen **IndexedDB-Warteschlange (*Outbox*)**.
+- Sobald Netz anliegt, überträgt die Sync-Engine alle Buchungen streng chronologisch (**FIFO**) samt lokalem Ereigniszeitstempel (`occurred_at_utc`) und `event_timezone`. Der Server protokolliert zusätzlich `server_received_at_utc` für die GoBD-Nachvollziehbarkeit.
+- Lehnt der Server eine nachgereichte Buchung fachlich ab (`409` festgeschriebener Monat, `422` Regelverstoß), bleibt sie als sichtbarer **Konflikt** erhalten und geht nie stillschweigend verloren.
+
+---
+
+## 3. Auftragsbezogene Buchung, Bauakte & Außendienst
+
+### 3.1 Umstempeln auf Aufträge & Leistungen (`/auftraege`, `/api/v1/zeitbuchungen`)
+- Mitarbeitende und Kolonnenführer buchen Arbeitszeit direkt auf bestehende aktive Aufträge und deren Leistungsverzeichnis-Positionen (inkl. GAEB-Kennzeichnung bei aktivem `gaeb`-Flag). Das Anlegen und Bearbeiten von Aufträgen selbst bleibt der Verwaltung (`admin`) vorbehalten.
+- **Zwei-Ebenen-Notizen:**
+  - `intern_notiz`: ausschließlich betriebsintern sichtbar (z. B. Kran-Standzeit, Materialengpass).
+  - `kunden_leistungsbeschreibung`: für Kundennachweise und digitale Regieberichte bestimmt.
+
+### 3.2 Auftrags-Bauakte & DSGVO-Foto-Schwärzung (`/auftraege/:orderId`)
+- Bündelt chronologische Baustellen-Nachrichten (`intern` / `kundenrelevant`), Fotos und Dokumente (JPEG, PNG, WebP, PDF) mit Magic-Byte-Prüfung und automatischem **EXIF-Metadaten-Stripping**.
+- **Zugriffsisolation:** Feldrollen sehen ausschließlich Bauakten der Aufträge, denen ihre Kolonne zugewiesen ist oder auf die sie gebucht haben (`pruefer_readonly` und reine Lohnrollen erhalten `403`).
+- **Foto-Schwärzung:** Markierungen und schwarze DSGVO-Balken (Gesichter, Kennzeichen) werden in eine bearbeitete PNG-Vorschau gebrannt; das unveränderte Original bleibt revisionssicher mit `raw_sha256`-Prüfsumme getrennt unter `.../raw` abrufbar.
+
+### 3.3 Außendienst Pro & Digitaler Regiebericht (`/regieberichte`)
+- **Verpflegungsmehraufwand (VMA):** Serverseitige Berechnung nach R 9.11 LStR (8h-/24h-Pauschale) sowie Fahrtzeit und Kilometer über `/api/v1/aussendienst/buchungen/{zeitbuchung_id}/vorschlag` — Eurobeträge können vom Client nicht manipuliert werden.
+- **Digitaler Regiebericht:** Anlegen (`offen`) → Positionen pflegen → Vor-Ort-Touch-/Maus-Signatur des Kunden (`POST .../signatur` mit PNG, Unterzeichner, Zeitstempel und SHA-256-Nachweis → Status `signiert`) → gebrandetes Kunden-PDF (`GET .../pdf`). Stornierung erfolgt GoBD-konform mit Pflichtgrund (`DELETE`).
+
+---
+
+## 4. Storno, Korrektur-Gegenvorschläge, Urlaub & Stundenzettel
+
+### 4.1 GoBD-Storno & Korrektur-Workflow (`/korrekturen`)
+- **Kein physisches Löschen:** Stornierte Stempelungen werden mit `is_storniert = true` und zwingendem **Stornogrund** markiert.
+- **Korrekturen & Gegenvorschläge:** Vergessene oder fehlerhafte Stempelungen werden als Korrekturantrag eingereicht. Vorgesetzte können in `/korrekturen/inbox` genehmigen, ablehnen oder einen geänderten **Gegenvorschlag** senden, den der Mitarbeiter annehmen oder ablehnen kann.
+
+### 4.2 Urlaub, Gegenvorschläge, Krankmeldung & Stundenzettel
+- **Abwesenheitsanträge (`/antraege`):** Urlaub (`urlaub`), Überstundenabbau (`fza`), Sonderurlaub (`sonderurlaub`) und unbezahlte Freistellung (`unbezahlt`) starten als `offen`. Admins können bei Überschneidungen einen **Antrags-Gegenvorschlag** (`POST /api/v1/antraege/{id}/gegenvorschlag`) mit alternativen Daten/Gründen unterbreiten; das Original bleibt bis zur Entscheidung unverändert.
+- **Krankmeldung (`krank`, `krank_ohne_lfz`):** Keine Genehmigungssache — wird mit Status **`angezeigt`** erfasst (§ 5 EFZG bzw. Langzeit-AU > 6 Wochen nach § 44 SGB V) und erlaubt ausdrücklich keinen Gegenvorschlag (`409`).
+- **Urlaubskonto (`/urlaubskonto`):** Zeigt Jahresanspruch, Resturlaub, Übertrag und Verfall; das Backoffice sieht Team-Kollisionen (`GET /api/v1/urlaubskonten/kollisionen`).
+- **Wochen-Stundenzettel (`/stundenzettel`):** Matrix **Auftrag × Montag–Sonntag** für Büro-/Projektarbeit (Anlegen → Positionen → Einreichen → Backoffice-Prüfung → Kundennachweis-PDF).
