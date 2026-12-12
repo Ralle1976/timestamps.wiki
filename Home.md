@@ -49,7 +49,7 @@ Im isolierten Demo-Betrieb stellt TimeStamps den vollständig fiktiven Mandanten
 - **Per-Session-Sandbox & Vergleichs-Badge:** Ein erklärendes Banner-Badge unterscheidet transparent zwischen der öffentlichen **Geteilten Demo** (stündlicher Reset) und der isolierten **Eigenen 60-Min.-Sandbox**. Über `POST /api/v1/auth/demo-sandbox` erhält jeder Besucher in `< 300 ms` eine eigene Mandanten-Kopie (HMAC-signiertes `HttpOnly`-Cookie, 60 Min. Laufzeit, max. 50 parallele Sandboxes, abgesichert per PostgreSQL-RLS).
 - **1-Klick-Rollen-Login:** Im Quellcode sind keine Klartext-Passwörter hinterlegt; Tester melden sich im Demo-UI per 1-Klick-Rollen-Button an (`POST /api/v1/auth/demo-login`). Im Produktivbetrieb (`ENVIRONMENT=production` bzw. `DEMO_MODE=false`) liefern alle Demo-Endpunkte `404` und `seed_demo.py` bricht hart ab.
 
-![Verwaltungs-Cockpit und Private-Sandbox-Banner im Demo-Modus](images/00-home-cockpit-demo.png)
+![Verwaltungs-Cockpit und Private-Sandbox-Banner im Demo-Modus](https://github.com/Ralle1976/timestamps/wiki/images/00-home-cockpit-demo.png)
 
 ---
 
