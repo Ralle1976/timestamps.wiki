@@ -8,7 +8,7 @@ Dieses Kapitel fasst das Rollen- und Berechtigungsmodell (RBAC), Compliance-Work
 
 Die Berechtigungsprüfung erfolgt serverseitig über `MitarbeiterRolle` und die datenbankgestützte Identitätsauflösung — niemals auf Basis vertrauenswürdiger Client-Claims.
 
-### 1.1 Aktive Rollen (`docs/ROLLEN_MATRIX.md` & `docs/HANDBUCH_KOMPLETT.md`)
+### 1.1 Aktive Rollen (`docs/ROLLEN_MATRIX.md`)
 
 | Rolle | Bereich | Selbst-Stempeln | Aufträge anlegen | Exporte (DATEV/GoBD/PDF) | Kern-Scope |
 |---|---|---|---|---|---|

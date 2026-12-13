@@ -30,7 +30,7 @@ Dieses Kapitel deckt die täglichen Abläufe für Beschäftigte im Feld und im B
 - Gedacht für gemeinsame Werkstatt- oder Baustellen-Tablets ohne persönliches Passwort-Login.
 - Authentifizierung per **4-stelliger PIN** oder **QR-/Badge-Code** (`POST /api/v1/kiosk/session`), die eine auf 5 Minuten begrenzte Terminal-Sitzung zum Stempeln von Kommen/Pause/Gehen und zur Auftragsauswahl öffnet.
 
-### 2.3 Offline-PWA (`zeitralle-offline`)
+### 2.3 Offline-PWA (`timestamps-offline`)
 - Bei fehlender Netzverbindung landen Stempelungen, Notiz-Updates, Stornos und Auftragsbuchungen in einer lokalen **IndexedDB-Warteschlange (*Outbox*)**.
 - Sobald Netz anliegt, überträgt die Sync-Engine alle Buchungen streng chronologisch (**FIFO**) samt lokalem Ereigniszeitstempel (`occurred_at_utc`) und `event_timezone`. Der Server protokolliert zusätzlich `server_received_at_utc` für die GoBD-Nachvollziehbarkeit.
 - Lehnt der Server eine nachgereichte Buchung fachlich ab (`409` festgeschriebener Monat, `422` Regelverstoß), bleibt sie als sichtbarer **Konflikt** erhalten und geht nie stillschweigend verloren.

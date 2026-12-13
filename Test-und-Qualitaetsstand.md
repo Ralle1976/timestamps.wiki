@@ -6,14 +6,14 @@ Dieses Dokument gibt den tatsächlichen, nachweislich gelaufenen Prüf- und Reif
 
 ## 1. Ehrliche Reifegrad-Einordnung
 
-- **Entwicklungsstand:** Seit **17.11.2025** aktiv entwickelt; zur Version `v1.0.0` (Dezember 2026) vollständig auf PostgreSQL 16 + Redis 7 + eigene Auth ohne Supabase-Altlasten bereinigt, UI/Dark-Mode auf semantische `--zr-*`-Tokens harmonisiert, mit großer Desktop-/Vollbild-GPS-Karte, Grün-/Gelb-/Rot-Schwellenwert-Verwaltung sowie Bauakten-Mehrfach-Upload, Gewerke-Ordnern (`ordner`) und GoBD-Storno-Audit-Verlauf ausgeliefert.
+- **Entwicklungsstand:** Seit **17.11.2025** aktiv entwickelt; zur Version `v1.0.0` (Dezember 2026) vollständig auf PostgreSQL 16 + Redis 7 + eigene Auth ohne Fremd-BaaS-Altlasten bereinigt, UI/Dark-Mode auf semantische `--zr-*`-Tokens harmonisiert, mit großer Desktop-/Vollbild-GPS-Karte, Grün-/Gelb-/Rot-Schwellenwert-Verwaltung sowie Bauakten-Mehrfach-Upload, Gewerke-Ordnern (`ordner`) und GoBD-Storno-Audit-Verlauf ausgeliefert.
 - **Praxiseinsatz:** **Bisher kein Langzeit-Praxiseinsatz in einem realen Produktivbetrieb.** Alle Nachweise stammen aus automatisierten Backend-/Frontend-Suiten, Vertragsprüfungen, Alembic-Rehearsal-Proben gegen eine Backup-Kopie, Zero-Leak-Scans sowie Live-Playwright-E2E- und Visual-Proof-Prüfungen gegen die Demo-Instanz.
 
 ---
 
 ## 2. Verifizierte Prüfbefehle & gemessene Ergebnisse (`v1.0.0`)
 
-### 2.1 Backend (`zeitralle/backend`)
+### 2.1 Backend (`backend/`)
 ```sh
 python -m tests.contract_check
 pytest -o addopts= tests/unit/ tests/compatibility/ tests/security/ -q
@@ -22,7 +22,7 @@ pytest -o addopts= tests/unit/ tests/compatibility/ tests/security/ -q
 - **`pytest`:** **2003 passed, 74 skipped, 0 failed** (`74 skipped` betreffen datenbank-/Redis-/POSIX-gebundene Integrations-Checks, die getrennt gegen laufende Dienste geprüft werden).
 - **Alembic-Kette:** Einzelner Kopf (`z1a2b3c4d5e6`), inklusive verifiziertem `downgrade` (`y1a2b3c4d5e6`) → `upgrade head` (`z1a2b3c4d5e6`), Schema-Drift-Prüfung (`check_schema_drift.py`: `OK`) und SQL-Objektprüfung (`check_sql_objects.py`: `OK`).
 
-### 2.2 Frontend (`zeitralle/frontend`)
+### 2.2 Frontend (`frontend/`)
 ```sh
 npm ci
 npx tsc --noEmit      # TypeScript strict
@@ -46,9 +46,9 @@ npm run build         # vite build + scripts/check-css.mjs
 
 ### 2.5 Zero-Leak-Hygiene-Gate
 ```sh
-python zeitralle/scripts/check_zero_leak.py --mode tree --fail-on-findings
+python scripts/check_zero_leak.py --mode tree --fail-on-findings
 ```
-- **Ergebnis im aktuellen Working Tree:** **0 finding(s)** (keine Secrets, privaten IP-Adressen, internen Hostnamen, Supabase-Reste, KI-Artefakte oder lokalen Absolutfade).
+- **Ergebnis im aktuellen Working Tree:** **0 finding(s)** (keine Secrets, privaten IP-Adressen, internen Hostnamen, Cloud-BaaS-Reste, Altmarken, Artefakte oder lokalen Absolutpfade).
 
 ---
 

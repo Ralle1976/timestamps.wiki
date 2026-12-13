@@ -17,7 +17,7 @@ TimeStamps ist für den vollständigen Eigenbetrieb auf einem eigenen Linux-Serv
 ```sh
 # 1. Repository klonen
 git clone https://github.com/Ralle1976/timestamps.git timestamps
-cd timestamps/zeitralle
+cd timestamps
 
 # 2. Zufällige Secrets, Domain, E-Mail & Standard-Bundesland einrichten
 chmod +x scripts/init-env.sh scripts/test-backup-restore.sh
@@ -47,7 +47,7 @@ Produktiv-Secrets gehören ausschließlich in die lokale `.env` (gitignored) und
 
 ---
 
-## 4. Nginx Reverse-Proxy (`zeitralle/nginx/timestamps.example.conf`)
+## 4. Nginx Reverse-Proxy (`nginx/timestamps.example.conf`)
 
 Die Beispielkonfiguration leitet `/api/` auf `http://127.0.0.1:8001` und `/` auf `http://127.0.0.1:5174` hinter TLS (Let's Encrypt / Certbot) und setzt `client_max_body_size 15m;` für große Bauakte-Uploads (bis 10 MB je PDF/Foto).
 
@@ -76,5 +76,5 @@ proxy_set_header X-Forwarded-For $remote_addr;
 
 Für Test- oder Demo-Instanzen trennt `docker-compose.demo.yml` Ports (`5434` DB, `8002` Backend, `5175` Frontend), Redis und Volumes strikt von produktiven Stacks (`DEMO_MODE=true`, `ENVIRONMENT=demo`, `SMTP_HOST=` leer):
 ```sh
-python zeitralle/scripts/seed_demo.py --reset [--branche bau_handwerk|buero_agentur|...]
+python scripts/seed_demo.py --reset [--branche bau_handwerk|buero_agentur|...]
 ```

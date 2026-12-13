@@ -57,7 +57,7 @@ Dieses Kapitel beschreibt Einsatzplanung, Kolonnensteuerung, Schichtzyklen, den 
 
 TimeStamps trennt **Lohnsatz** (Vergütung), **internen Kostensatz** (Kalkulation), **Verrechnungssatz** (Kundenpreis) und **Zuschlagssatz** — jeweils mit Gültigkeitszeitraum (`gueltig_von` / `gueltig_bis`).
 
-### 3.1 Demo-Seed-Qualifikationen & Stundensätze (`zeitralle/scripts/demo_seed/qualifikation_saetze.py`)
+### 3.1 Demo-Seed-Qualifikationen & Stundensätze (`scripts/demo_seed/qualifikation_saetze.py`)
 
 Der fiktive Demo-Mandant *Mustermann Bau GmbH* belegt die zeitliche Historisierung mit folgenden 4 Qualifikationen (aktuelles Jahr plus Vorjahressatz `gueltig_von` / `gueltig_bis` Vorjahr für historische Nachkalkulationen):
 
