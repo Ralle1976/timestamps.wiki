@@ -2,7 +2,7 @@
 
 Diese Anleitung zeigt den Einsatzalltag von **Kolonnenführerinnen und Kolonnenführern** auf einzelnen Baustellen sowie die **Multi-Kolonnen-Steuerung** auf Großaufträgen mit mehreren Gewerken oder parallelen Teams.
 
-> **Walkthrough-Video auf `/hilfe` vs. schriftliche Kapitel:** Das Video [`03-kolonne-team-stempeln.webm`](https://github.com/Ralle1976/timestamps/blob/main/frontend/public/videos/03-kolonne-team-stempeln.webm) auf `/hilfe` zeigt das geschlossene Kolonnen-Sammelstempeln, das Abmelden einzelner/aller Mitglieder, die Multikolonnen-Auftragsbuchung und die Antragsprüfung. Multi-Kolonnen-Einsatzplanung im `/planer` (Schritt 3) sowie Bauakten-Übergabe und digitale Regieberichte (Schritt 4) sind in den schriftlichen Schritten unten mit Screenshots dokumentiert.
+> **Walkthrough-Video (mit Ton) vs. schriftliche Kapitel:** Das vertonte Video [`03-kolonne-team-stempeln.webm`](https://ralle1976.github.io/timestamps/#video-03) ([Direkt abspielen](https://ralle1976.github.io/timestamps/videos/03-kolonne-team-stempeln.webm), auch auf `/hilfe` und `/demo-videos`) zeigt das geschlossene Kolonnen-Sammelstempeln, das Abmelden einzelner/aller Mitglieder, die Multikolonnen-Auftragsbuchung und die Antragsprüfung. Multi-Kolonnen-Einsatzplanung im `/planer` (Schritt 3) sowie Bauakten-Übergabe und digitale Regieberichte (Schritt 4) sind in den schriftlichen Schritten unten mit Screenshots dokumentiert.
 
 ---
 

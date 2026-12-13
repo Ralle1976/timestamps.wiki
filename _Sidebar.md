@@ -1,5 +1,6 @@
 ### Einstieg
 - [Startseite](Home)
+- [Video-Anleitungen (mit Ton)](https://ralle1976.github.io/timestamps/)
 
 ### Geführte Durchläufe (mit Screenshots)
 - [Admin-Komplett-Durchlauf](Admin-Komplett-Durchlauf)
