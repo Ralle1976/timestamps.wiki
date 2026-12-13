@@ -47,9 +47,9 @@ Produktiv-Secrets gehören ausschließlich in die lokale `.env` (gitignored) und
 
 ---
 
-## 4. Nginx Reverse-Proxy (`zeitralle/nginx/zeitralle.example.conf`)
+## 4. Nginx Reverse-Proxy (`zeitralle/nginx/timestamps.example.conf`)
 
-Die Beispielkonfiguration leitet `/api/` auf `http://127.0.0.1:8001` und `/` auf `http://127.0.0.1:5174` hinter TLS (Let's Encrypt / Certbot).
+Die Beispielkonfiguration leitet `/api/` auf `http://127.0.0.1:8001` und `/` auf `http://127.0.0.1:5174` hinter TLS (Let's Encrypt / Certbot) und setzt `client_max_body_size 15m;` für große Bauakte-Uploads (bis 10 MB je PDF/Foto).
 
 **Wichtige Sicherheitsregel im Proxy-Block `/api/`:**
 ```nginx

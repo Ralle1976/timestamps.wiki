@@ -49,12 +49,18 @@ Im isolierten Demo-Betrieb stellt TimeStamps den vollständig fiktiven Mandanten
 - **Per-Session-Sandbox & Vergleichs-Badge:** Ein erklärendes Banner-Badge unterscheidet transparent zwischen der öffentlichen **Geteilten Demo** (stündlicher Reset) und der isolierten **Eigenen 60-Min.-Sandbox**. Über `POST /api/v1/auth/demo-sandbox` erhält jeder Besucher in `< 300 ms` eine eigene Mandanten-Kopie (HMAC-signiertes `HttpOnly`-Cookie, 60 Min. Laufzeit, max. 50 parallele Sandboxes, abgesichert per PostgreSQL-RLS).
 - **1-Klick-Rollen-Login:** Im Quellcode sind keine Klartext-Passwörter hinterlegt; Tester melden sich im Demo-UI per 1-Klick-Rollen-Button an (`POST /api/v1/auth/demo-login`). Im Produktivbetrieb (`ENVIRONMENT=production` bzw. `DEMO_MODE=false`) liefern alle Demo-Endpunkte `404` und `seed_demo.py` bricht hart ab.
 
-![Verwaltungs-Cockpit und Private-Sandbox-Banner im Demo-Modus](https://github.com/Ralle1976/timestamps/wiki/images/00-home-cockpit-demo.png)
+![Verwaltungs-Cockpit und Private-Sandbox-Banner im Demo-Modus](images/00-home-cockpit-demo.png)
 
 ---
 
 ## Wiki-Navigation
 
+### Geführte Schritt-für-Schritt-Durchläufe (mit Screenshots)
+- [Admin-Komplett-Durchlauf](Admin-Komplett-Durchlauf) — Einrichtung, Teams, große GPS-Karte, GPS-Statuswerte, Bauakte (Multi-Upload/Ordner/GoBD-Storno), ArbZG-Compliance, Design-Branding & Live-Monitor
+- [Mitarbeiter-Komplett-Durchlauf](Mitarbeiter-Komplett-Durchlauf) — Stempeln, Pause, GPS-Einwilligung, Auftragsbuchung, Bauakte/Foto & Anträge
+- [Kolonne & Multi-Kolonne Durchlauf](Kolonne-und-MultiKolonne-Durchlauf) — Kolonnenführer-Alltag, Multi-Kolonnen-Planer, Ordner-Übergabe & Regieberichte
+
+### Modul- & Technik-Handbuch
 - [Mitarbeiter, Stempeln & Aufträge](Mitarbeiter-Stempeln-und-Auftraege)
 - [Ressourcenplaner, Kolonnen & Sätze](Ressourcenplaner-und-Kolonnen)
 - [Administration, Rechte & Mandanten](Administration-Rechte-und-Mandanten)
