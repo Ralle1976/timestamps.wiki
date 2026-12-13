@@ -46,10 +46,13 @@ Ergänzend lässt sich das **modulare GPS- & OpenStreetMap-Add-on** pro Mandant 
 
 Im isolierten Demo-Betrieb stellt TimeStamps den vollständig fiktiven Mandanten **„Mustermann Bau GmbH“** (`slug: mustermann-bau`) mit **9 fiktiven Rollen-Konten**, **2 Kolonnen** (*Hochbau Team Nord*, *Tiefbau Team Süd*), **3 Bauaufträgen** (`AUF-2026-01` bis `AUF-2026-03`), 10-Tage- bzw. 1-Jahres-Zeitreihen, 4 Qualifikationen mit Vorjahres- und aktuellen Stundensätzen, Zeitmodellen, Bauakte inkl. geschwärztem Foto und Audit-Hash-Chain bereit.
 
-- **Per-Session-Sandbox & Vergleichs-Badge:** Ein erklärendes Banner-Badge unterscheidet transparent zwischen der öffentlichen **Geteilten Demo** (stündlicher Reset) und der isolierten **Eigenen 60-Min.-Sandbox**. Über `POST /api/v1/auth/demo-sandbox` erhält jeder Besucher in `< 300 ms` eine eigene Mandanten-Kopie (HMAC-signiertes `HttpOnly`-Cookie, 60 Min. Laufzeit, max. 50 parallele Sandboxes, abgesichert per PostgreSQL-RLS).
+- **Per-Session-Sandbox, Lade-Feedback & Vergleichs-Badge:** Ein erklärendes Banner-Badge unterscheidet transparent zwischen der öffentlichen **Geteilten Demo** (stündlicher Reset) und der isolierten **Eigenen 60-Min.-Sandbox**. Über `POST /api/v1/auth/demo-sandbox` erhält jeder Besucher in `< 300 ms` eine eigene Mandanten-Kopie (HMAC-signiertes `HttpOnly`-Cookie, 60 Min. Laufzeit, max. 50 parallele Sandboxes, abgesichert per PostgreSQL-RLS). Alle Sandbox-Start- und Reset-Schaltflächen zeigen beim Klick sofort einen animierten Lade-Spinner (`Loader2`, `aria-busy`) mit Statusmeldung.
+- **Geführte Spotlight-Demo-Tour & Wiki-Direktlink:** Beim ersten Besuch im Demo-Modus führt ein rollenbewusstes SVG-Spotlight-Overlay Schritt für Schritt durch Login-Rollen, 60-Min.-Sandbox, Stempeluhr, Aufträge, Planer und Admin-Cockpit — und lässt sich jederzeit über **„Demo-Tour“** erneut starten. Direkt daneben verlinkt **„Handbuch & Wiki“** auf diese Dokumentation.
 - **1-Klick-Rollen-Login:** Im Quellcode sind keine Klartext-Passwörter hinterlegt; Tester melden sich im Demo-UI per 1-Klick-Rollen-Button an (`POST /api/v1/auth/demo-login`). Im Produktivbetrieb (`ENVIRONMENT=production` bzw. `DEMO_MODE=false`) liefern alle Demo-Endpunkte `404` und `seed_demo.py` bricht hart ab.
 
 ![Verwaltungs-Cockpit und Private-Sandbox-Banner im Demo-Modus](images/00-home-cockpit-demo.png)
+
+![Interaktive Spotlight-Demo-Tour auf dem Anmeldebildschirm](images/22-login-spotlight-tour.png)
 
 ---
 

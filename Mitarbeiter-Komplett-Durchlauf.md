@@ -7,9 +7,9 @@ Diese Schritt-für-Schritt-Anleitung begleitet Mitarbeitende von der Anmeldung �
 ## Schritt 1: Anmeldung & 1-Klick Demo-Rolle (`/login`)
 
 1. Öffnen Sie `/login` und melden Sie sich mit Ihrer persönlichen E-Mail-Adresse und Passwort — oder einem unter **Konto, Sprache & Push** registrierten **WebAuthn-Passkey** (Face ID / Fingerabdruck / Windows Hello) — an.
-2. In der Demo-Umgebung genügt auf `/login` ein Klick auf **„Mitarbeiter“** (bzw. vorab **„Eigene Demo-Sandbox starten“** für eine private Kopie).
+2. In der Demo-Umgebung genügt auf `/login` ein Klick auf **„Mitarbeiter“** (bzw. vorab **„Eigene Demo-Sandbox starten“** mit sofortigem Lade-Spinner für eine private 60-Minuten-Kopie). Die **Spotlight-Demo-Tour** führt direkt durch Rollen, Sandbox und **„Handbuch & Wiki“**.
 
-![Anmeldeseite für Mitarbeitende mit Passkey-Unterstützung und Demo-Schnellwahl](images/01-login-light.png)
+![Anmeldeseite für Mitarbeitende mit Spotlight-Demo-Tour und Wiki-Direktlink](images/22-login-spotlight-tour.png)
 
 ---
 
@@ -17,12 +17,14 @@ Diese Schritt-für-Schritt-Anleitung begleitet Mitarbeitende von der Anmeldung �
 
 Auf der Startseite **Meine Zeit** (`/dashboard`) sehen Sie oben den Modus-Umschalter (**Kommen / Gehen (Tageszeit)** vs. **Auftragsbezogen (Auftrag starten)**), Ihre Tages-/Wochen-/Monats-Summen sowie den großen Stempelbereich:
 
-1. Prüfen Sie bei Bedarf die **Einsatz-Zeitzone (IANA)** (z. B. bei Auslandsbaustellen außerhalb von `Europe/Berlin`).
+1. Prüfen Sie bei Bedarf die kompakt erkannte **Geräte-Zeitzone** (*„Erkannte Geräte-Zeitzone: Europe/Berlin“*) — erst nach Klick auf **„Auslands-Einsatz ändern“** lässt sich bei Auslandsbaustellen eine abweichende `event_timezone` (z. B. `Asia/Makassar`) wählen oder wieder per **„Auf Geräte-Zeitzone zurücksetzen“** aufheben.
 2. Ergänzen Sie optional eine kurze Stempel-Notiz (z. B. Baustellentor oder Hinweis).
-3. Klicken Sie auf **„Arbeit starten (Kommen)“**, während der Schicht auf **„Pause starten“** / **„Pause beenden“** und zum Schichtende auf **„Feierabend (Gehen)“**.
+3. Klicken Sie auf **„Arbeit starten (Kommen)“**, während der Schicht auf **„Pause starten“** / **„Pause beenden“** und zum Schichtende auf **„Feierabend (Gehen)“**. Auslandsbuchungen werden in den Tageszeilen mit dem klaren **Zeitzonen-Badge** (*Ortszeit · Berlin*) markiert.
 4. Alle Zeitstempel vergibt revisionssicher der Server; fehlt unterwegs das Mobilfunknetz, speichert die PWA den Vorgang in der **IndexedDB-Offline-Outbox** und überträgt ihn später chronologisch (`FIFO`).
 
-![Mitarbeiter-Stempelbereich mit laufender Arbeitszeit, Pausen-Button und Zeitzonen-Auswahl](images/15-mitarbeiter-dashboard-stempeln.png)
+![Grünes Sandbox-Banner mit Handbuch & Wiki, Demo-Tour und geschütztem Stempelbereich](images/23-sandbox-banner-demo-tour.png)
+
+![Aktiver Auslands-Einsatz mit Zeitzonen-Warnhinweis und Rücksetz-Button](images/24-auto-timezone-guard.png)
 
 ---
 

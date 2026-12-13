@@ -14,9 +14,12 @@ Bei aktiviertem `ADMIN_LOGIN_SEPARATE=true` melden sich Konten mit der Rolle `ad
 
 1. Öffnen Sie `/admin/login`.
 2. Im produktiven Betrieb geben Sie E-Mail und Passwort (plus ggf. TOTP-2FA oder WebAuthn-Passkey) ein.
-3. Im Demo-Betrieb (`DEMO_MODE=true`) starten Sie optional über **„Eigene Demo-Sandbox starten“** eine isolierte 60-Minuten-Mandantenkopie (abgesichert per PostgreSQL-RLS) und klicken auf **„Als Demo-Admin anmelden“**.
+3. Im Demo-Betrieb (`DEMO_MODE=true`) starten Sie optional über **„Eigene Demo-Sandbox starten“** (sofortiges Lade-Feedback) eine isolierte 60-Minuten-Mandantenkopie (abgesichert per PostgreSQL-RLS) und klicken auf **„Als Demo-Admin anmelden“**. Im grünen Sandbox-Banner stehen zudem jederzeit **„Demo-Tour“** und **„Handbuch & Wiki“** bereit.
+4. In der Sachbearbeiter-Inbox (`/korrekturen`), Wochen-/Monats-Zeitkarte und GPS-Routenauswertung zeigen **Zeitzonen-Badges** automatisch `event_timezone` samt Vergleich **Ortszeit · Berlin** für alle Auslands-Stempel an.
 
 ![Getrenntes TimeStamps Admin-Portal mit Demo-Sandbox-Option](images/02-admin-login-dark.png)
+
+![Sachbearbeiter-Korrektur-Inbox mit Zeitzonen-Badge für Auslands-Stempel](images/25-clerk-timezone-badge-inbox.png)
 
 ---
 
