@@ -2,15 +2,14 @@
 
 Diese Anleitung zeigt den Einsatzalltag von **Kolonnenführerinnen und Kolonnenführern** auf einzelnen Baustellen sowie die **Multi-Kolonnen-Steuerung** auf Großaufträgen mit mehreren Gewerken oder parallelen Teams.
 
-> **Walkthrough-Video (mit Ton) vs. schriftliche Kapitel:** Das vertonte Video [`03-kolonne-team-stempeln.webm`](https://ralle1976.github.io/timestamps/#video-03) ([Direkt abspielen](https://ralle1976.github.io/timestamps/videos/03-kolonne-team-stempeln.webm), auch auf `/hilfe` und `/demo-videos`) zeigt das geschlossene Kolonnen-Sammelstempeln, das Abmelden einzelner/aller Mitglieder, die Multikolonnen-Auftragsbuchung und die Antragsprüfung. Multi-Kolonnen-Einsatzplanung im `/planer` (Schritt 3) sowie Bauakten-Übergabe und digitale Regieberichte (Schritt 4) sind in den schriftlichen Schritten unten mit Screenshots dokumentiert.
+> **Walkthrough-Videos (mit Ton) vs. schriftliche Kapitel:** Die vertonten Videos [`03-kolonne-team-stempeln.webm`](https://ralle1976.github.io/timestamps/#video-03) (*Kolonne Einzelwahl*, [Direkt abspielen](https://ralle1976.github.io/timestamps/videos/03-kolonne-team-stempeln.webm)) und [`05-multikolonne-auswertung.webm`](https://ralle1976.github.io/timestamps/#video-05) (*Bauleiter Multikolonne & Leistungsnachweis*, [Direkt abspielen](https://ralle1976.github.io/timestamps/videos/05-multikolonne-auswertung.webm)) zeigen die getrennten Workflows live. Multi-Kolonnen-Einsatzplanung im `/planer` (Schritt 3) sowie Bauakten-Übergabe und digitale Regieberichte (Schritt 4) sind in den schriftlichen Schritten unten mit Screenshots dokumentiert.
 
 ---
 
-## Schritt 1: Anmeldung als Kolonnenführer & Kolonnen-Dashboard (`/login` → `/dashboard`)
+## Schritt 1: Anmeldung als Kolonnenführer (*Kolonne*) oder Bauleiter (*Multikolonne*)
 
-1. Nach der Anmeldung (oder im Demo-Betrieb über den 1-Klick-Button **„Kolonnenführer“** für *Markus Weber* bzw. Szenario 3 im **„Szenario-Tutorial“**) öffnen Sie **Meine Zeit** (`/dashboard`).
-2. Ist Ihr Konto einer Kolonne zugewiesen (oder mehreren bei Multi-Kolonne), erscheint über dem Stempelbereich die Auswahl **„Kolonne wählen“** (z. B. *Hochbau Team Nord*).
-3. Sie stempeln zunächst Ihren eigenen Arbeitstag an — wahlweise über die Hauptkarte oder unten rechts über den **Schnellwahl-Stern (`★`, `QuickStampDial`)**, der für Kolonnenführer zusätzlich das Kürzel **„Kolonne“** (Direktsprung nach `/teams`) anbietet — und wechseln über den Umschalter auf **„Auftragsbezogen (Auftrag starten)“**, um Baustellenbuchungen für sich oder Ihre Kolonne (`Kolonne` / `Multikolonne` mit automatischer Mitgliederauflösung aus der Datenbank) zu erfassen.
+1. Im Modus **`kolonne`** (*Markus Weber*) steuert der Kolonnenführer ausschließlich seine zugewiesenen Mitglieder über sichtbare Kontrollkästchen (`Kolonne`) und hakt abwesende Personen einfach ab.
+2. Im Modus **`multikolonne`** (*Jan Hoffmann*) werden komplette Kolonnen geschlossen und parallel über mehrere Baustellen (inkl. Auslandseinsatz Wien mit BMF-Pauschalen) gebucht — ohne Vermischung mit *Kommen/Gehen*-Knöpfen in der Kopfleiste.
 
 ![Kolonnenführer-Dashboard mit Kolonnen-Auswahl und Auftrags-Umschalter](images/19-kolonne-team-dashboard.png)
 
