@@ -1,13 +1,15 @@
 # Mitarbeiter-Komplett-Durchlauf (Tagesablauf im Feld & Büro)
 
-Diese Schritt-für-Schritt-Anleitung begleitet Mitarbeitende von der Anmeldung über das tägliche Kommen/Gehen mit optionaler GPS-Einwilligung, Auftragswechsel und Bauakten-Dokumentation bis hin zu eigenen Zeitkorrekturen und Urlaubs-/Abwesenheitsanträgen.
+Diese Schritt-für-Schritt-Anleitung begleitet Mitarbeitende von der Anmeldung über das tägliche Kommen/Gehen mit `★`-Schnellwahlbogen und optionaler GPS-Einwilligung, Auftragswechsel und Bauakten-Dokumentation bis hin zu eigenen Zeitkorrekturen und Urlaubs-/Abwesenheitsanträgen.
+
+> **Walkthrough-Videos auf `/hilfe` vs. schriftliche Kapitel:** Auf der eingebauten Hilfeseite `/hilfe` stehen die kurzen Live-Videos [`01-mitarbeiter-stempeln.webm`](https://github.com/Ralle1976/timestamps/blob/main/frontend/public/videos/01-mitarbeiter-stempeln.webm) (*Kommen, Pause, Schnellwahl-Stern ★ & Dienstgang*) und [`02-auftrag-und-vortag.webm`](https://github.com/Ralle1976/timestamps/blob/main/frontend/public/videos/02-auftrag-und-vortag.webm) (*Auftragsbezogen buchen, umbuchen & vergessenen Vortag nachholen*) bereit. Die weiteren Themen dieses Durchlaufs (GPS-Einwilligung im Detail in Schritt 3, Auftrags-Bauakte/Foto-Upload in Schritt 5 sowie Anträge, Korrekturen & Termine in Schritt 6) sind bewusst in den nachfolgenden schriftlichen Abschnitten mit Screenshots beschrieben und haben keine eigenen Einzelvideos.
 
 ---
 
 ## Schritt 1: Anmeldung & 1-Klick Demo-Rolle (`/login`)
 
 1. Öffnen Sie `/login` und melden Sie sich mit Ihrer persönlichen E-Mail-Adresse und Passwort — oder einem unter **Konto, Sprache & Push** registrierten **WebAuthn-Passkey** (Face ID / Fingerabdruck / Windows Hello) — an.
-2. In der Demo-Umgebung genügt auf `/login` ein Klick auf **„Mitarbeiter“** (bzw. vorab **„Eigene Demo-Sandbox starten“** mit sofortigem Lade-Spinner für eine private 60-Minuten-Kopie). Die **Spotlight-Demo-Tour** führt direkt durch Rollen, Sandbox und **„Handbuch & Wiki“**.
+2. In der Demo-Umgebung genügt auf `/login` ein Klick auf **„Mitarbeiter“** (bzw. vorab **„Eigene Demo-Sandbox starten“** mit sofortigem Lade-Spinner für eine private 60-Minuten-Kopie). Die **Spotlight-Demo-Tour** führt direkt durch Rollen, Sandbox und **„Handbuch & Wiki“**; im oberen Banner startet **„Szenario-Tutorial“** zudem den interaktiven **`DemoScenarioGuide`** (Szenario 1 *Mitarbeiter-Tag*, Szenario 2 *Auftragsbezogen* und Szenario 4 *Vergessenes Ausstempeln vom Vortag*).
 
 ![Anmeldeseite für Mitarbeitende mit Spotlight-Demo-Tour und Wiki-Direktlink](images/22-login-spotlight-tour.png)
 
@@ -19,8 +21,9 @@ Auf der Startseite **Meine Zeit** (`/dashboard`) sehen Sie oben den Modus-Umscha
 
 1. Prüfen Sie bei Bedarf die kompakt erkannte **Geräte-Zeitzone** (*„Erkannte Geräte-Zeitzone: Europe/Berlin“*) — erst nach Klick auf **„Auslands-Einsatz ändern“** lässt sich bei Auslandsbaustellen eine abweichende `event_timezone` (z. B. `Asia/Makassar`) wählen oder wieder per **„Auf Geräte-Zeitzone zurücksetzen“** aufheben.
 2. Ergänzen Sie optional eine kurze Stempel-Notiz (z. B. Baustellentor oder Hinweis).
-3. Klicken Sie auf **„Arbeit starten (Kommen)“**, während der Schicht auf **„Pause starten“** / **„Pause beenden“** und zum Schichtende auf **„Feierabend (Gehen)“**. Auslandsbuchungen werden in den Tageszeilen mit dem klaren **Zeitzonen-Badge** (*Ortszeit · Berlin*) markiert.
-4. Alle Zeitstempel vergibt revisionssicher der Server; fehlt unterwegs das Mobilfunknetz, speichert die PWA den Vorgang in der **IndexedDB-Offline-Outbox** und überträgt ihn später chronologisch (`FIFO`).
+3. Klicken Sie auf **„Arbeit starten (Kommen)“**, während der Schicht auf **„Pause starten“** / **„Pause beenden“** und zum Schichtende auf **„Feierabend (Gehen)“** — oder nutzen Sie jederzeit den schwebenden **Schnellwahl-Stern (`★`, `QuickStampDial`)** unten rechts. Ein Tipp spannt Ihre bis zu 6 Wunsch-Aktionen (Kommen, Pause Start/Ende, Auftrag/Tätigkeit umbuchen, Dienstgang, Feierabend, Vortag nachholen) im daumenfreundlichen Viertelkreis-Bogen auf (auch bei `390 px` Mobilbreite ohne Überlappung oder Rechtsabschneiden) und lässt sich über das Zahnrad-Symbol individuell anpassen.
+4. Auslandsbuchungen werden in den Tageszeilen mit dem klaren **Zeitzonen-Badge** (*Ortszeit · Berlin*) markiert. Fehlt vom Vortag das Ausstempeln, erscheint automatisch ein Hinweisbanner mit Direktsprung zur Nachbearbeitung (`/antraege?tab=zeit`).
+5. Alle Zeitstempel vergibt revisionssicher der Server; beim regulären **Feierabend (`Gehen`)** schließt das Backend eine noch aktive Auftragsbuchung automatisch mit ab. Fehlt unterwegs das Mobilfunknetz, speichert die PWA den Vorgang in der **IndexedDB-Offline-Outbox** und überträgt ihn später chronologisch (`FIFO`).
 
 ![Grünes Sandbox-Banner mit Handbuch & Wiki, Demo-Tour und geschütztem Stempelbereich](images/23-sandbox-banner-demo-tour.png)
 

@@ -25,6 +25,15 @@ Die Berechtigungsprüfung erfolgt serverseitig über `MitarbeiterRolle` und die 
 
 *(Hinweis zum Enterprise-Zielmodell in `docs/RBAC_MATRIX.md`: Für die weitere Enterprise-Ausbaustufe ist zusätzlich eine entkoppelte 3-stufige Freigabekette aus `stempel_pruefer` → `freigeber` → `lohn_uebertraeger` inkl. `erfasst_eigene_zeit` als Rechtebündel spezifiziert; siehe [Test- & Qualitätsstand](Test-und-Qualitaetsstand).)*
 
+### 1.2 Zentrale Mitarbeiter- & Rollenverwaltung (`/mitarbeiter`)
+
+Über **Mitarbeiter & Modelle → Mitarbeiter & Rollen** (`/mitarbeiter`, `MitarbeiterPage`) sowie die Endpunkte `/api/v1/mitarbeiter` verwalten Administratoren Konten, Rollen und Kolonnen-Zuordnungen direkt per Namensauswahl (ohne manuelles UUID-Kopieren):
+
+- **Rollen- und Lese-Scope:** `GET /api/v1/mitarbeiter` steht neben `admin` auch `disponent`, `projektleiter`, `kolonnenführer` (abteilungs-/kolonnengefiltert), `sachbearbeiter_lohn` und `pruefer_readonly` (nur lesend) offen; reine Feldmitarbeiter (`mitarbeiter`) erhalten `403`. Das Anlegen (`POST /api/v1/mitarbeiter`) und Bearbeiten (`PATCH /api/v1/mitarbeiter/{id}`) ist strikt auf `admin` beschränkt (`require_tenant_admin`) und liefert ausschließlich bereinigte Summary-Felder ohne Passwort-Hashes oder Steuer-/SV-Nummern.
+- **Serverseitige Zwei-Konten-Durchsetzung (`erfasst_eigene_zeit`):** Wird beim Anlegen oder Rollenwechsel eine Backoffice-Rolle (`admin`, `disponent`, `projektleiter`, `sachbearbeiter_lohn`, `pruefer_readonly`) gewählt, setzt das Backend `erfasst_eigene_zeit` serverseitig zwingend auf `false` — reine Verwaltungskonten können nicht über `/dashboard` selbst stempeln. Für `kolonnenführer` und `mitarbeiter` bleibt das Selbst-Stempeln aktiv (bzw. individuell konfigurierbar).
+- **Synchronisierte Kolonnen-Zuweisung:** Wird in `/mitarbeiter` eine Haupt-Kolonne (`kolonne_id` bzw. `clear_kolonne: true`) gesetzt oder geändert, hält das Backend die Tabelle `KolonneMitglied` automatisch synchron. Um jemanden als verantwortlichen **Kolonnenführer** einzusetzen, wird in `/mitarbeiter` die Rolle `kolonnenführer` gewählt **und** in `/teams` die Person als Führer der jeweiligen Kolonne benannt.
+- **GoBD-Nachvollziehbarkeit & Soft-Deaktivierung:** Konten werden über **Deaktivieren / Aktivieren** (`is_active`) geschaltet statt gelöscht; jede Anlage und Änderung wird in `change_history` (`mitarbeiter_angelegt`, `mitarbeiter_aktualisiert`) und in der Audit-Hash-Chain protokolliert.
+
 ---
 
 ## 2. Vier-Augen-Prinzip, MFA & Mandanten-Einstellungen (`/einstellungen`)

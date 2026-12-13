@@ -2,25 +2,27 @@
 
 Diese Anleitung zeigt den Einsatzalltag von **Kolonnenführerinnen und Kolonnenführern** auf einzelnen Baustellen sowie die **Multi-Kolonnen-Steuerung** auf Großaufträgen mit mehreren Gewerken oder parallelen Teams.
 
+> **Walkthrough-Video auf `/hilfe` vs. schriftliche Kapitel:** Das Video [`03-kolonne-team-stempeln.webm`](https://github.com/Ralle1976/timestamps/blob/main/frontend/public/videos/03-kolonne-team-stempeln.webm) auf `/hilfe` zeigt das geschlossene Kolonnen-Sammelstempeln, das Abmelden einzelner/aller Mitglieder, die Multikolonnen-Auftragsbuchung und die Antragsprüfung. Multi-Kolonnen-Einsatzplanung im `/planer` (Schritt 3) sowie Bauakten-Übergabe und digitale Regieberichte (Schritt 4) sind in den schriftlichen Schritten unten mit Screenshots dokumentiert.
+
 ---
 
 ## Schritt 1: Anmeldung als Kolonnenführer & Kolonnen-Dashboard (`/login` → `/dashboard`)
 
-1. Nach der Anmeldung (oder im Demo-Betrieb über den 1-Klick-Button **„Kolonnenführer“** für *Markus Weber*) öffnen Sie **Meine Zeit** (`/dashboard`).
+1. Nach der Anmeldung (oder im Demo-Betrieb über den 1-Klick-Button **„Kolonnenführer“** für *Markus Weber* bzw. Szenario 3 im **„Szenario-Tutorial“**) öffnen Sie **Meine Zeit** (`/dashboard`).
 2. Ist Ihr Konto einer Kolonne zugewiesen (oder mehreren bei Multi-Kolonne), erscheint über dem Stempelbereich die Auswahl **„Kolonne wählen“** (z. B. *Hochbau Team Nord*).
-3. Sie stempeln zunächst Ihren eigenen Arbeitstag an und wechseln über den Umschalter auf **„Auftragsbezogen (Auftrag starten)“**, um Baustellenbuchungen für sich oder Ihre Kolonne zu erfassen.
+3. Sie stempeln zunächst Ihren eigenen Arbeitstag an — wahlweise über die Hauptkarte oder unten rechts über den **Schnellwahl-Stern (`★`, `QuickStampDial`)**, der für Kolonnenführer zusätzlich das Kürzel **„Kolonne“** (Direktsprung nach `/teams`) anbietet — und wechseln über den Umschalter auf **„Auftragsbezogen (Auftrag starten)“**, um Baustellenbuchungen für sich oder Ihre Kolonne (`Kolonne` / `Multikolonne` mit automatischer Mitgliederauflösung aus der Datenbank) zu erfassen.
 
 ![Kolonnenführer-Dashboard mit Kolonnen-Auswahl und Auftrags-Umschalter](images/19-kolonne-team-dashboard.png)
 
 ---
 
-## Schritt 2: Kolonnen- & Team-Übersicht prüfen (`/teams`)
+## Schritt 2: Kolonnen-Sammelstempeln & Team-Übersicht (`/teams`)
 
-Unter **Disposition & Einsatz → Kolonnen & Mitarbeiter** (`/teams`) sehen Kolonnenführer im Abteilungs-/Kolonnen-Scope ihre zugeordneten Teams:
+Unter **Disposition & Einsatz → Kolonnen & Mitarbeiter** (`/teams`) sehen Kolonnenführer im Abteilungs-/Kolonnen-Scope ihre zugeordneten Teams und steuern oben direkt den Block **`KolonnenStempelPanel` („Kolonne geschlossen stempeln“)** (`POST /api/v1/zeiterfassung/kolonne-stempeln`):
 
-1. Die eigene Kolonne trägt das Abzeichen **„Eigene Kolonne“**; der zugewiesene Kolonnenführer wird namentlich angezeigt.
-2. Über das Aufklapp-Symbol am rechten Rand prüfen Sie aktuelle Teammitglieder und ordnen bei Bedarf weitere Mitarbeitende zu oder tragen Wechsel ein.
-3. Kolonnen werden niemals hart gelöscht, sondern nur auf **Inaktiv** gesetzt, sodass bestehende Stunden-, Auftrags- und Bauakten-Auswertungen konsistent erhalten bleiben.
+1. **Mannschaft geschlossen einstempeln:** Wählen Sie Ihre **Kolonne** sowie optional einen aktiven **Auftrag** (`Ohne Auftragsbezug` oder Kundenauftrag), haken Sie die anwesenden Mitglieder an (oder nutzen Sie **„Alle wählen“**; der zugewiesene Kolonnenführer ist mit **„Führer“** markiert) und klicken Sie auf **„Auswahl einstempeln“**.
+2. **Gezielt einzeln oder komplett in den Feierabend schicken:** In jeder Mitgliederzeile schließt **„Einzeln Feierabend“** genau diese Person ab; **„Auswahl Feierabend“** bzw. **„Ganze Kolonne Feierabend“** beenden die Arbeitszeit für die gewählten bzw. alle Kolonnenmitglieder — offene Auftragsbuchungen der betroffenen Personen werden dabei automatisch mitgeschlossen, und das Panel listet transparent `gebucht`, `uebersprungen` und `abgelehnt` (inkl. ArbZG-Grund) je Mitglied.
+3. **Kolonnen-Übersicht & Mitglieder:** Darunter trägt die eigene Kolonne das Abzeichen **„Eigene Kolonne“**; der verantwortliche Kolonnenführer wird namentlich angezeigt. Über das Aufklapp-Symbol prüfen berechtigte Rollen aktuelle Teammitglieder (Kolonnen werden niemals hart gelöscht, sondern nur auf **Inaktiv** gesetzt, sodass historische Auswertungen konsistent bleiben).
 
 ![Kolonnen-Übersicht mit Kolonnenführer-Zuordnung und Team-Verwaltung](images/06-admin-teams-kolonnen.png)
 

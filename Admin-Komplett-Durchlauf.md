@@ -2,7 +2,7 @@
 
 Diese Schritt-für-Schritt-Anleitung führt Administratoren und Backoffice-Leitungen einmal vollständig von oben bis unten durch alle Module von **TimeStamps** — inklusive Mandanten-Setup, Kolonnen & Mitarbeitenden, Aufträgen mit großer Desktop-GPS-Karte, Bauakte mit Multi-Upload/Ordnern/GoBD-Storno, GPS-Routenauswertung, ArbZG-Compliance sowie Design- & Kunden-Branding.
 
-> **Hinweis zu den Screenshots:** Alle Abbildungen wurden gegen den Live-Demo-Stand („Mustermann Bau GmbH“) in Hell- und Dunkel-Darstellung (`1280×720`) erstellt und visuell geprüft.
+> **Hinweis zu Screenshots & Video-Abdeckung:** Alle Abbildungen wurden gegen den Live-Demo-Stand („Mustermann Bau GmbH“) in Hell- und Dunkel-Darstellung (`1280×720`) erstellt und visuell geprüft. Das auf `/hilfe` eingebettete Walkthrough-Video [`04-admin-komplettablauf.webm`](https://github.com/Ralle1976/timestamps/blob/main/frontend/public/videos/04-admin-komplettablauf.webm) zeigt den Kern-Einrichtungsablauf (*Zeitmodell mit Mitarbeiterzuweisung → Schichtplan → Mitarbeiter & Rollen `/mitarbeiter` → neue Kolonne `/teams`*; identisch mit Szenario 5 im **`DemoScenarioGuide`**). Alle weiteren Verwaltungsthemen (große GPS-Karte, GPS-Timeline-Viewer, Bauakte, Monatsabschluss/DATEV/GoBD, Design-Branding & Live-Monitor) sind ausführlich in den Schritten 5–10 unten dokumentiert.
 
 ---
 
@@ -33,13 +33,22 @@ Nach dem Login landen Verwaltungsrollen im **Tages-Cockpit**. Über das Mond-/So
 
 ---
 
-## Schritt 3: Kolonnen, Kolonnenführer & Mitarbeitende (`/teams`)
+## Schritt 3: Mitarbeiter, Rollen & Kolonnen (`/mitarbeiter`, `/teams`)
 
-Unter **Disposition & Einsatz → Kolonnen & Mitarbeiter** (`/teams`) verwalten Sie aktive und deaktivierte Kolonnen (Soft-Delete statt hartem Löschen, damit historische Buchungen auswertbar bleiben).
+### 3a. Zentrale Mitarbeiter- & Rollenverwaltung (`/mitarbeiter`)
+Unter **Mitarbeiter & Modelle → Mitarbeiter & Rollen** (`/mitarbeiter`, `MitarbeiterPage`) legen Admins neue Mitarbeitende an und pflegen Rollen sowie Kolonnen-Zuordnungen direkt per Auswahlfeld (ohne UUIDs zu kopieren):
+
+1. Klicken Sie auf **„+ Neuer Mitarbeiter“**, geben Sie Vor-/Nachname, E-Mail, Startpasswort, **Rolle** (`mitarbeiter`, `kolonnenführer`, `disponent`, `projektleiter`, `sachbearbeiter_lohn`, `admin`, `pruefer_readonly`), optionale **Kolonne**, Personalnummer und Abteilung ein.
+2. In der Liste wechseln Sie per Dropdown sofort die **Rolle** oder die **Haupt-Kolonne** (hält `KolonneMitglied` serverseitig synchron) und schalten Konten über **Deaktivieren / Aktivieren** GoBD-konform aktiv oder inaktiv (`Inaktive zeigen`).
+3. **Zwei-Konten-Prinzip & Kolonnenführer-Einrichtung:** Für Backoffice-Rollen (`admin`, `disponent`, `projektleiter`, `sachbearbeiter_lohn`, `pruefer_readonly`) setzt das Backend `erfasst_eigene_zeit` automatisch auf `false`; für `kolonnenführer` und `mitarbeiter` bleibt das Selbst-Stempeln aktiv (*„Stempelt selbst“*). Um jemanden als Kolonnenführer einzusetzen, wählen Sie hier die Rolle **`Kolonnenführer`** **und** bestimmen die Person anschließend unter `/teams` als verantwortlichen Führer der Kolonne.
+
+### 3b. Kolonnen, Kolonnenführer & Sammelstempeln (`/teams`)
+Unter **Disposition & Einsatz → Kolonnen & Mitarbeiter** (`/teams`) verwalten Sie aktive und deaktivierte Kolonnen (Soft-Delete statt hartem Löschen, damit historische Buchungen auswertbar bleiben):
 
 1. Klicken Sie auf **„+ Neue Kolonne“**, vergeben Sie Namen, Beschreibung und benennen Sie optional einen **Kolonnenführer**.
 2. Auf den Kolonnenkarten löst die Oberfläche den Namen des Kolonnenführers automatisch lesbar auf und markiert zugewiesene Teams.
 3. Über die Filter-Schaltflächen **Aktiv / Inaktiv** wechseln Sie zwischen laufenden und archivierten Kolonnen; über das Aufklapp-Symbol pflegen Sie direkte Mitgliederzuweisungen.
+4. Über das oben eingeblendete **`KolonnenStempelPanel`** (*„Kolonne geschlossen stempeln“*) können Admins bei Bedarf ebenfalls ausgewählte oder alle Mitglieder einer Kolonne geschlossen ein- oder ausstempeln (für Admins selbst bleibt das eigene Stempeln aus Revisionsgründen gesperrt).
 
 ![Kolonnen-Verwaltung mit aufgelösten Kolonnenführer-Namen und Aktiv-/Inaktiv-Filter](images/06-admin-teams-kolonnen.png)
 

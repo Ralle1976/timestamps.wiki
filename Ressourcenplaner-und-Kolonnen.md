@@ -6,8 +6,8 @@ Dieses Kapitel beschreibt Einsatzplanung, Kolonnensteuerung, Schichtzyklen, den 
 
 ## 1. Einsatzplanung, Kolonnen & Arbeitspläne
 
-### 1.1 Planungstafel & Kapazitäts-Konfliktprüfung (`/planer`, `/teams`)
-- **Kolonnen (`/teams`):** Beschäftigte werden Kolonnen zugeordnet (im Demo-Seed z. B. *Hochbau Team Nord* unter Markus Weber und *Tiefbau Team Süd* unter Jan Hoffmann). Kolonnenführer sehen und koordinieren ihre eigene Kolonne; Disposition und Projektleitung planen mandantenweit.
+### 1.1 Planungstafel, Sammelstempeln & Kapazitäts-Konfliktprüfung (`/planer`, `/teams`)
+- **Kolonnen & Sammelstempeln (`/teams`):** Beschäftigte werden Kolonnen zugeordnet (im Demo-Seed z. B. *Hochbau Team Nord* unter Markus Weber und *Tiefbau Team Süd* unter Jan Hoffmann). Kolonnenführer sehen und koordinieren ihre eigene Kolonne; Disposition und Projektleitung planen mandantenweit. Über **`KolonnenStempelPanel`** (*„Kolonne geschlossen stempeln“*, `POST /api/v1/zeiterfassung/kolonne-stempeln`) stempeln Kolonnenführer (für ihre eigene Kolonne) und Admins ausgewählte oder alle Mitglieder geschlossen ein (`kommen`) bzw. einzeln oder komplett in den Feierabend (`gehen`, inkl. optionaler Auftragsverknüpfung und Auto-Abschluss offener Auftragsbuchungen). Im Modus `multikolonne` löst der Buchungsservice die aktiven Kolonnenmitglieder serverseitig direkt aus der Datenbank auf.
 - **Einsatzplaner (`/planer`):** Visuelle Tafel für Mitarbeitende, Kolonnen und Maschinen inklusive gespeicherter Ansichten, Serieneinsätzen (`/api/v1/planung/serien`) und mobiler Mitarbeiter-Bestätigung unter `/meine-termine` (heißt im Menü für Mitarbeitende **„Meine Termine“** und erscheint für Admins/Disposition kontextabhängig als **„Team-Termine“**).
 - **Konflikte & Ersatzsuche (`/api/v1/planung/konflikte`):** Erkennt Doppelbelegungen, Urlaubs-/Krankheits-Sperrzeiten, fehlende/abgelaufene Zertifikate (`/zertifikate`) sowie ArbZG-Ruhezeitverletzungen und schlägt freien Ersatz vor (`/eintraege/{id}/ersatz`).
 
