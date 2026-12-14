@@ -38,7 +38,8 @@ Dieses Kapitel beschreibt Einsatzplanung, Kolonnensteuerung, Schichtzyklen, den 
 ### 2.1 Schichtplanung (`/schichtplan`)
 - Verwaltet Schichtdefinitionen (Früh `F`, Spät `S`, Nacht `N`, Wochenende `WE`, Frei `FREI`), Schichtgruppen, Zyklen inkl. **Run-Length-Validierung** (`POST /schichtplan/zyklen/validieren` gegen mind. 11 h Ruhezeit nach ArbZG § 5), Tausch-Workflows (`/tausche`) und Zuschlags-Vorschauen (`/zuschlaege`).
 
-### 2.2 Arbeitszeitmodelle & Regel-Simulator (`/zeitmodelle`, `/api/v1/regeln/*`)
+### 2.2 Arbeitszeitmodelle (5 Typen inkl. Arbeitstagen & Befristung) & Regel-Simulator (`/zeitmodelle`, `/api/v1/regeln/*`)
+- **Alle 5 Modelltypen:** Wochenmodell, Monatsmodell, Jahresmodell (inkl. konkreter Arbeitstage je Monat/Tag), Saisonmodell und **Gleitzeit-Ampelkonto** (mit `sollstunden` + `arbeitstage`), jeweils vererbbar und im bestehenden Zuweisungsblock nachträglich befristbar (`PATCH /api/v1/zeitmodelle/zuweisungen/{id}`). Im Zweifelsfall zeigen `08-zeitmodelle-und-simulator.webm` und `/hilfe` Schritt für Schritt Einrichtung und Simulator-Beweis.
 - **7 Onboarding-Vorlagen:**
   1. `FULLTIME_40H` (Vollzeit 40 h)
   2. `CRAFT_MON_THU_85_FRI_60` (Handwerk Mo–Do 8,5 h, Fr 6,0 h + 15 Min. Karenz)

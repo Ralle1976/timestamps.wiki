@@ -1,13 +1,13 @@
 # API-Referenz (TimeStamps FastAPI v1)
 
-Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/main.py`) extrahierte Übersicht aller **405 Endpunkte** über **74 eingehängte Router-Module**.
+Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/main.py`) extrahierte Übersicht aller **434 OpenAPI-Operationen** (`352` eindeutige Pfade) über **75 eingebundene Router-Aufrufe**.
 
 ---
 
 ## Grundlagen, Auth & Sicherheit
 
 - **Basis-URL (Standard):** `/api/v1`
-- **Authentifizierung:** Bearer JWT (`HS256`, Issuer `timestamps`) über `/api/v1/auth/login` (Mitarbeiter/Kolonne), `/api/v1/auth/admin/login` (getrenntes Admin-Portal) bzw. `/api/v1/auth/passkey/*` (WebAuthn) und optional TOTP-2FA (`/api/v1/mfa/*`).
+- **Authentifizierung:** Bearer JWT (`HS256`, Issuer `timestamps`) über `/api/v1/auth/login` (Mitarbeiter/Kolonne), `/api/v1/auth/admin/login` (getrenntes Admin-Portal), optional WebAuthn-Passkeys (`/api/v1/auth/passkeys/*`) / TOTP-2FA (`/api/v1/auth/mfa/*`) sowie langlebige Maschinen-Schlüssel per Header **`X-API-Key`** (`/api/v1/integrations/api-keys`, SHA-256 gehasht, Scopes `read` / `read_write` / `admin`).
 - **Mandanten-Isolation:** Jeder geschützte Datenzugriff filtert strikt nach `tenant_id` (`get_current_tenant_id`).
 - **Rate-Limiting:** Login (`5/min` je Client-IP hinter `X-Forwarded-For`), Passwort-Reset (`3/min`), globale Schutzlimits über Redis 7 (`slowapi`).
 - **OpenAPI-Schutz in Produktion:** `/api/v1/openapi.json`, `/docs` und `/redoc` sind bei `ENVIRONMENT=production` serverseitig deaktiviert (`None`) und per Nginx mit `404` geblockt.
@@ -17,13 +17,13 @@ Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/m
 ## Inhaltsverzeichnis nach Modulen / Tags
 
 - [Abwesenheiten](#abwesenheiten) (6)
-- [Analytics](#analytics) (6)
+- [Analytics](#analytics) (9)
 - [Anträge](#antraege) (9)
 - [Arbeitspläne](#arbeitsplaene) (5)
 - [Arbeitsunfaelle (MS 15)](#arbeitsunfaelle-ms-15) (8)
 - [Arbeitszeitkalender](#arbeitszeitkalender) (6)
-- [Arbeitszeitkonto](#arbeitszeitkonto) (3)
-- [Audit Log](#audit-log) (7)
+- [Arbeitszeitkonto](#arbeitszeitkonto) (6)
+- [Audit Log](#audit-log) (8)
 - [Auftrags-LV (GAEB)](#auftrags-lv-gaeb) (3)
 - [Aufträge](#auftraege) (7)
 - [Aussendienst (MS 14)](#aussendienst-ms-14) (4)
@@ -43,7 +43,7 @@ Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/m
 - [Hinweise (MS 13)](#hinweise-ms-13) (6)
 - [Historie & Stichtag (§12.3)](#historie-stichtag-12-3) (3)
 - [Inbox & Nachbearbeitung (D1 / §12.2)](#inbox-nachbearbeitung-d1-12-2) (9)
-- [Integrationen](#integrationen) (7)
+- [Integrationen](#integrationen) (10)
 - [JArbSchG](#jarbschg) (6)
 - [Kalender](#kalender) (2)
 - [Kiosk-Terminal (MS 13)](#kiosk-terminal-ms-13) (5)
@@ -52,6 +52,7 @@ Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/m
 - [Korrekturen](#korrekturen) (13)
 - [Leistungen](#leistungen) (4)
 - [Lohn-Export](#lohn-export) (9)
+- [Merkmale (Wave 5)](#merkmale-wave-5) (5)
 - [MFA](#mfa) (5)
 - [MiLoG](#milog) (1)
 - [Monatsabschluss](#monatsabschluss) (10)
@@ -67,11 +68,11 @@ Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/m
 - [Schichtplan](#schichtplan) (11)
 - [Stundenzettel (MS 13)](#stundenzettel-ms-13) (7)
 - [Stundenzettel-Entscheidungen (MS 13)](#stundenzettel-entscheidungen-ms-13) (3)
-- [Urlaubskonten](#urlaubskonten) (6)
+- [Urlaubskonten](#urlaubskonten) (9)
 - [Vier-Augen](#vier-augen) (4)
 - [Zeitbuchungen](#zeitbuchungen) (7)
 - [Zeiterfassung](#zeiterfassung) (8)
-- [Zeitmodelle](#zeitmodelle) (7)
+- [Zeitmodelle](#zeitmodelle) (9)
 - [Zertifikate (MS 13)](#zertifikate-ms-13) (4)
 
 ---
@@ -91,9 +92,12 @@ Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/m
 
 | Methode | Pfad | RBAC / Schutz | Zweck |
 |---|---|---|---|
+| `GET` | `/api/v1/analytics/arbeitsnachweis` | Authentifizierter Benutzer (JWT / `X-API-Key`) · Mandant-isoliert | Zeitraum- und Mitarbeiter-Arbeitsnachweis (`json`, `csv`, `xlsx`, `pdf`). |
 | `GET` | `/api/v1/analytics/export/csv` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | CSV-Monatsbericht (Semikolon, UTF-8-BOM, Dezimalkomma). |
 | `GET` | `/api/v1/analytics/export/datev` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | DATEV-Lohnartenexport (Normal-/Ueber-/Zuschlagsstunden). |
 | `GET` | `/api/v1/analytics/export/pdf` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | PDF-Monatsbericht (offline mit reportlab erzeugt). |
+| `GET` | `/api/v1/analytics/fehlzeiten` | Authentifizierter Benutzer (JWT / `X-API-Key`) · Mandant-isoliert | Fehlzeitenstatistik inkl. Krankenquote & Bradford-Faktor (`json`, `csv`, `xlsx`, `pdf`). |
+| `GET` | `/api/v1/analytics/leistungsnachweis` | Authentifizierter Benutzer (JWT / `X-API-Key`) · Mandant-isoliert | Auftragsbezogener Leistungsnachweis (`laufend`, `abgeschlossen`, `alle` inkl. BMF-VMA). |
 | `GET` | `/api/v1/analytics/uebersicht` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | KPI-Kennzahlen + Verlaufsserie fuer Woche oder Monat. |
 | `GET` | `/api/v1/analytics/zeitkarte` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Wochenzeitkarte oder Monatszeitkarte pro Mitarbeiter inkl. Lohn-Vorbereitungs-Summen. |
 | `GET` | `/api/v1/analytics/zeitkarte/pdf` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Druckfertiges A4-PDF der Zeitkarte (Rohstempel oder Bewertet) inkl. Unterschriftszeilen. |
@@ -150,6 +154,9 @@ Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/m
 
 | Methode | Pfad | RBAC / Schutz | Zweck |
 |---|---|---|---|
+| `GET` | `/api/v1/arbeitszeitkonto/bewegungen` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Soll-/Haben-Kontenbewegungen (`auszahlung`, `korrektur`, `uebertrag`, `verfall`) abrufen. |
+| `POST` | `/api/v1/arbeitszeitkonto/bewegungen` | `admin` / `sachbearbeiter_lohn` (`require_lohn_schreiber`) · Mandant-isoliert (`tenant_id`) | Ueberstunden-Auszahlung oder Korrektur GoBD-fest buchen (`CLOSED_GOBD` blockiert `409`). |
+| `POST` | `/api/v1/arbeitszeitkonto/bewegungen/{bewegung_id}/storno` | `admin` / `sachbearbeiter_lohn` · Mandant-isoliert (`tenant_id`) | Bestehende Kontobewegung per Gegenbuchung GoBD-konform stornieren. |
 | `GET` | `/api/v1/arbeitszeitkonto/monat` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Monatssummen (Soll/Ist/Saldo/Urlaub/Krank) aus den arbeitstag-Zeilen. |
 | `POST` | `/api/v1/arbeitszeitkonto/recalc` | Verwaltung / Leitung (`admin`, `kolonnenführer`, `projektleiter`, `disponent`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Berechnet arbeitstag-Tage + arbeitszeitkonto-Fortschritt neu |
 | `GET` | `/api/v1/arbeitszeitkonto/tage` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Tagesaggregate des Ist-Abgleichs; ohne user_id die eigenen Tage. |
@@ -164,6 +171,7 @@ Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/m
 | `GET` | `/api/v1/audit/health` | `require_admin_oder_pruefer` · Authentifizierter Benutzer (JWT) | Quick health check of audit log integrity |
 | `POST` | `/api/v1/audit/manual-check` | Verwaltung / Leitung (`admin`, `kolonnenführer`, `projektleiter`, `disponent`) · Authentifizierter Benutzer (JWT) | Manually trigger integrity check and log results |
 | `GET` | `/api/v1/audit/objekt/{entitaet_typ}/{entitaet_id}` | `require_admin_oder_pruefer` · Authentifizierter Benutzer (JWT) | Vollstaendige Aenderungshistorie eines Objekts (neueste zuerst). |
+| `GET` | `/api/v1/audit/suche` | `require_admin_oder_pruefer` · Authentifizierter Benutzer (JWT) | Zeitbereichs- & Volltextsuche ueber `audit_log` und `audit_change_history`. |
 | `GET` | `/api/v1/audit/verify-integrity` | `require_admin_oder_pruefer` · Authentifizierter Benutzer (JWT) | Verify integrity of the audit log hash-chain |
 
 ## Auftrags-LV (GAEB)
@@ -392,13 +400,16 @@ Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/m
 
 | Methode | Pfad | RBAC / Schutz | Zweck |
 |---|---|---|---|
-| `GET` | `/api/v1/integrations/abwesenheiten/export` | Backoffice (`admin`, `disponent`, `projektleiter`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Bidirectional pull of approved absences and sick notices (department-scoped). |
-| `GET` | `/api/v1/integrations/mitarbeiter/export` | Backoffice (`admin`, `disponent`, `projektleiter`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Bidirectional pull of employee master & department metadata without credentials. |
-| `POST` | `/api/v1/integrations/orders/import` | Verwaltung / Leitung (`admin`, `kolonnenführer`, `projektleiter`, `disponent`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Import festschreiben; ungueltige Zeilen werden gezaehlt, nicht gespeichert. |
-| `GET` | `/api/v1/integrations/orders/import/vorlage` | Verwaltung / Leitung (`admin`, `kolonnenführer`, `projektleiter`, `disponent`) · Authentifizierter Benutzer (JWT) | Leere CSV-Vorlage mit den erwarteten Spalten. |
-| `POST` | `/api/v1/integrations/orders/import/vorschau` | Verwaltung / Leitung (`admin`, `kolonnenführer`, `projektleiter`, `disponent`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Dry-Run des Imports: zeigt je Zeile anlegen/aktualisieren/Fehler. |
-| `POST` | `/api/v1/integrations/orders/sync` | Verwaltung / Leitung (`admin`, `kolonnenführer`, `projektleiter`, `disponent`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Idempotenter Auftrags-Upsert je (extern_quelle, extern_id). |
-| `GET` | `/api/v1/integrations/zeitbuchungen/export` | Backoffice (`admin`, `disponent`, `projektleiter`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Bidirectional pull of non-cancelled order bookings & time entries (department-scoped). |
+| `GET` | `/api/v1/integrations/api-keys` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert | Alle X-API-Key-Schluessel des Mandanten auflisten (ohne Klartext-Secret). |
+| `POST` | `/api/v1/integrations/api-keys` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert | Neuen X-API-Key (`read`, `read_write`, `admin`) mit Einmal-Klartext erzeugen. |
+| `DELETE` | `/api/v1/integrations/api-keys/{token_id}` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert | X-API-Key revisionssicher widerrufen. |
+| `GET` | `/api/v1/integrations/abwesenheiten/export` | Backoffice (`admin`, `disponent`, `projektleiter`) · JWT / `X-API-Key` · Mandant-isoliert | Bidirectional pull of approved absences and sick notices (department-scoped). |
+| `GET` | `/api/v1/integrations/mitarbeiter/export` | Backoffice (`admin`, `disponent`, `projektleiter`) · JWT / `X-API-Key` · Mandant-isoliert | Bidirectional pull of employee master & department metadata without credentials. |
+| `POST` | `/api/v1/integrations/orders/import` | Verwaltung / Leitung (`admin`, `kolonnenführer`, `projektleiter`, `disponent`) · JWT / `X-API-Key` · Mandant-isoliert | Import festschreiben; ungueltige Zeilen werden gezaehlt, nicht gespeichert. |
+| `GET` | `/api/v1/integrations/orders/import/vorlage` | Verwaltung / Leitung (`admin`, `kolonnenführer`, `projektleiter`, `disponent`) · JWT / `X-API-Key` | Leere CSV-Vorlage mit den erwarteten Spalten. |
+| `POST` | `/api/v1/integrations/orders/import/vorschau` | Verwaltung / Leitung (`admin`, `kolonnenführer`, `projektleiter`, `disponent`) · JWT / `X-API-Key` · Mandant-isoliert | Dry-Run des Imports: zeigt je Zeile anlegen/aktualisieren/Fehler. |
+| `POST` | `/api/v1/integrations/orders/sync` | Verwaltung / Leitung (`admin`, `kolonnenführer`, `projektleiter`, `disponent`) · JWT / `X-API-Key` · Mandant-isoliert | Idempotenter Auftrags-Upsert je (extern_quelle, extern_id). |
+| `GET` | `/api/v1/integrations/zeitbuchungen/export` | Backoffice (`admin`, `disponent`, `projektleiter`) · JWT / `X-API-Key` · Mandant-isoliert | Bidirectional pull of non-cancelled order bookings & time entries (department-scoped). |
 
 ## JArbSchG
 
@@ -493,6 +504,24 @@ Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/m
 | `PUT` | `/api/v1/lohn-export/mappings` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Ersetzt die Mandantenregeln vollstaendig (PUT-Semantik). |
 | `GET` | `/api/v1/lohn-export/profile` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) | Verfuegbare Profile inkl. CSV-Spalten (fuer die Oberflaeche). |
 | `POST` | `/api/v1/lohn-export/vorschau` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Dry-Run: zeigt Delta und Formatpruefung, ohne festzuschreiben. |
+
+## Merkmale (Wave 5)
+
+| Methode | Pfad | RBAC / Schutz | Zweck |
+|---|---|---|---|
+| `GET` | `/api/v1/merkmale/definitionen` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Mandanten-Merkmale (`mitarbeiter`, `auftrag`) auflisten. |
+| `POST` | `/api/v1/merkmale/definitionen` | Tenant-Admin (`admin`) · Mandant-isoliert (`tenant_id`) | Neues Merkmal (`text`, `boolean`, `select`) inkl. Filter-Flag anlegen. |
+| `PATCH` | `/api/v1/merkmale/definitionen/{definition_id}` | Tenant-Admin (`admin`) · Mandant-isoliert (`tenant_id`) | Merkmal-Definition aktualisieren oder aktiv/inaktiv schalten. |
+| `GET` | `/api/v1/merkmale/werte/{ziel_typ}` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Gesetzte Merkmalwerte fuer alle sichtbaren Mitarbeiter/Auftraege laden. |
+| `PUT` | `/api/v1/merkmale/werte/{ziel_typ}/{entitaet_id}` | Berechtigt (`admin` / Berechtigung) · Mandant-isoliert (`tenant_id`) | Merkmalwerte eines Mitarbeiters oder Auftrags speichern. |
+
+### Ergaenzte Mitarbeiter- & Zuweisungs-Endpunkte (Wave 5)
+
+| Methode | Pfad | RBAC / Schutz | Zweck |
+|---|---|---|---|
+| `GET` | `/api/v1/mitarbeiter/voraussetzungen` | Berechtigt · Mandant-isoliert | Pruefung auf vorhandene Zeitmodelle, Qualifikationen und Kolonnen vor Neuanlage. |
+| `GET` | `/api/v1/mitarbeiter/{mitarbeiter_id}/historie` | Berechtigt · Mandant-isoliert | Lückenlose Lebenszyklus-Historie (Eintritt, Abteilungs-/Modellwechsel, Austritt). |
+| `PUT` | `/api/v1/mitarbeiter/{mitarbeiter_id}/berechtigungen` | Tenant-Admin (`admin`) · Mandant-isoliert | 12 granulare Einzelrechte + Sichtbarkeits-Scope je Mitarbeiter setzen. |
 
 ## MFA
 
@@ -706,6 +735,9 @@ Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/m
 |---|---|---|---|
 | `GET` | `/api/v1/urlaubskonten` | Verwaltung / Leitung (`admin`, `kolonnenführer`, `projektleiter`, `disponent`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Alle Urlaubskonten eines Jahres mit Live-Stand (Admin) |
 | `POST` | `/api/v1/urlaubskonten` | Verwaltung / Leitung (`admin`, `kolonnenführer`, `projektleiter`, `disponent`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Urlaubskonto anlegen (Admin); doppeltes Konto → 409, |
+| `GET` | `/api/v1/urlaubskonten/bewegungen` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Urlaubskonto-Buchungen (+/- Korrektur, Uebertrag, Verfall, Auszahlung) lesen. |
+| `POST` | `/api/v1/urlaubskonten/bewegungen` | `admin` / `sachbearbeiter_lohn` (`require_lohn_schreiber`) · Mandant-isoliert (`tenant_id`) | Urlaubskonto-Bewegung GoBD-fest buchen (`CLOSED_GOBD` blockiert `409`). |
+| `POST` | `/api/v1/urlaubskonten/bewegungen/{bewegung_id}/storno` | `admin` / `sachbearbeiter_lohn` · Mandant-isoliert (`tenant_id`) | Urlaubskonto-Bewegung per Gegenbuchung stornieren. |
 | `GET` | `/api/v1/urlaubskonten/kollisionen` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Team-Kollisionen für einen Zeitraum (genehmigte Abwesenheiten von |
 | `GET` | `/api/v1/urlaubskonten/matrix` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Mitarbeiter-Zeitachsen-Matrix (1W / 2W / 4W / Monat) inkl. Kollisionen |
 | `GET` | `/api/v1/urlaubskonten/me` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Eigener Urlaubskonto-Stand (Jahresanspruch, anteilig, Übertrag, |
@@ -756,6 +788,7 @@ Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/m
 | `PUT` | `/api/v1/zeitmodelle/{modell_id}` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) | Zeitmodell aktualisieren (Revalidierung der Konfiguration). |
 | `GET` | `/api/v1/zeitmodelle/{modell_id}/zuweisungen` | `require_admin_oder_pruefer` · Authentifizierter Benutzer (JWT) | Zuweisungen eines Zeitmodells. |
 | `POST` | `/api/v1/zeitmodelle/{modell_id}/zuweisungen` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) | Mitarbeiter einem Zeitmodell zeitlich zuweisen. gueltig_bis NULL = |
+| `PATCH` | `/api/v1/zeitmodelle/zuweisungen/{zuweisung_id}` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) | Bestehende Zeitmodell-Zuweisung nachträglich befristen (`gueltig_bis`). |
 
 ## Zertifikate (MS 13)
 
