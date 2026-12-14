@@ -6,7 +6,7 @@ Dieses Dokument gibt den tatsächlichen, nachweislich gelaufenen Prüf- und Reif
 
 ## 1. Ehrliche Reifegrad-Einordnung
 
-- **Entwicklungsstand:** Seit **17.11.2025** aktiv entwickelt; zur Version `v1.1.0` (Wave 5, Dezember 2026) vollständig auf PostgreSQL 16 + Redis 7 + eigene Auth ohne Fremd-BaaS-Altlasten bereinigt, UI/Dark-Mode auf semantische `--zr-*`-Tokens harmonisiert, mit großer Desktop-/Vollbild-GPS-Karte, Bauakten-Mehrfach-Upload, flexiblen Kundenmerkmalen (`/merkmale`), 12 granularen Mitarbeiterrechten, Konten-Ledger (`+/-`), 4-Quadranten-Leistungen, `X-API-Key` REST-API sowie **12 einheitlich vertonten Walkthrough-Videos (`01–12`)** ausgeliefert.
+- **Entwicklungsstand:** Seit **17.11.2025** aktiv entwickelt; zur Version `v1.1.0` (Wave 5, Dezember 2026) vollständig auf PostgreSQL 16 + Redis 7 + eigene Auth ohne Fremd-BaaS-Altlasten bereinigt, UI/Dark-Mode auf semantische `--zr-*`-Tokens harmonisiert, mit großer Desktop-/Vollbild-GPS-Karte, Bauakten-Mehrfach-Upload, flexiblen Kundenmerkmalen (`/merkmale`), 12 granularen Mitarbeiterrechten, Konten-Ledger (`+/-`), 4-Quadranten-Leistungen, `X-API-Key` REST-API sowie **13 einheitlich vertonten Walkthrough-Videos (`01–13`)** ausgeliefert.
 - **Praxiseinsatz:** **Bisher kein Langzeit-Praxiseinsatz in einem realen Produktivbetrieb.** Alle Nachweise stammen aus automatisierten Backend-/Frontend-Suiten, Vertragsprüfungen, Alembic-Rehearsal-Proben gegen eine Backup-Kopie, Zero-Leak-Scans sowie Live-Playwright-E2E- und Visual-Proof-Prüfungen gegen die Demo-Instanz.
 
 ---
@@ -38,7 +38,7 @@ npm run build         # vite build + scripts/check-css.mjs
 
 ### 2.3 Live-Verifikation, Screenshots & Walkthough-Videos (`--mute-audio`, `1280×720`)
 - **Live-Demo Playwright-Audit:** **27 Desktop- & Mobil-Ansichten**, `console_errors=0`, `page_errors=0`, `5xx=0`, `overflow=0`, mehrstufige visuelle Bildprüfung (u. a. Dreispalten-Drawer, Berechtigungen, Konten-Ledger + Urlaubskonto-Korrekturspalte, Zeitmodelle, Merkmale, Hilfe-Video-Hub) ohne Beanstandungen abgeschlossen.
-- **Walkthrough-Videos:** **12 einheitlich vertonte Studio-`.webm`-Videos** (`01–12`, `1280×720` VP9 + `48 kHz` Stereo Opus) lokal aus dem Live-System erstellt, per Frame-Check visuell verifiziert und live per `HTTP 200` (`video/webm`) bestätigt.
+- **Walkthrough-Videos:** **13 einheitlich vertonte Studio-Videos (`.mp4` & `.webm`)** (`01–13`, `1280×720` VP9 + `48 kHz` Stereo Opus) lokal aus dem Live-System erstellt, per Frame-Check visuell verifiziert und live per `HTTP 200` (`video/webm`) bestätigt.
 
 ### 2.4 Zero-Leak-Hygiene-Gate
 ```sh

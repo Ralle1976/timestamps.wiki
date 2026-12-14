@@ -2,7 +2,7 @@
 
 Diese Anleitung zeigt den Einsatzalltag von **Kolonnenführerinnen und Kolonnenführern** auf einzelnen Baustellen sowie die **Multi-Kolonnen-Steuerung** auf Großaufträgen mit mehreren Gewerken oder parallelen Teams.
 
-> **Walkthrough-Videos (mit Ton) vs. schriftliche Kapitel:** Die vertonten Videos [`03-kolonne-team-stempeln.webm`](https://ralle1976.github.io/timestamps/#video-03) (*Kolonne Einzelwahl*, [Direkt abspielen](https://ralle1976.github.io/timestamps/videos/03-kolonne-team-stempeln.webm)) und [`05-multikolonne-auswertung.webm`](https://ralle1976.github.io/timestamps/#video-05) (*Bauleiter Multikolonne & Leistungsnachweis*, [Direkt abspielen](https://ralle1976.github.io/timestamps/videos/05-multikolonne-auswertung.webm)) zeigen die getrennten Workflows live. Multi-Kolonnen-Einsatzplanung im `/planer` (Schritt 3) sowie Bauakten-Übergabe und digitale Regieberichte (Schritt 4) sind in den schriftlichen Schritten unten mit Screenshots dokumentiert.
+> **Walkthrough-Videos (mit Ton) vs. schriftliche Kapitel:** Die vertonten Videos [`03-kolonne-team-stempeln.webm`](https://ralle1976.github.io/timestamps/#video-03) (*Kolonne Einzelwahl*, [Direkt abspielen](https://ralle1976.github.io/timestamps/videos/03-kolonne-team-stempeln.mp4)) und [`05-multikolonne-auswertung.webm`](https://ralle1976.github.io/timestamps/#video-05) (*Bauleiter Multikolonne & Leistungsnachweis*, [Direkt abspielen](https://ralle1976.github.io/timestamps/videos/05-multikolonne-auswertung.mp4)) zeigen die getrennten Workflows live. Multi-Kolonnen-Einsatzplanung im `/planer` (Schritt 3) sowie Bauakten-Übergabe und digitale Regieberichte (Schritt 4) sind in den schriftlichen Schritten unten mit Screenshots dokumentiert.
 
 ---
 
