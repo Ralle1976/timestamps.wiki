@@ -6,7 +6,7 @@ Dieses Dokument gibt den tatsächlichen, nachweislich gelaufenen Prüf- und Reif
 
 ## 1. Ehrliche Reifegrad-Einordnung
 
-- **Entwicklungsstand:** Seit **17.11.2025** aktiv entwickelt; zur Version **`v1.4.0`** (Dezember 2026) vollständig auf PostgreSQL 16 + Redis 7 + eigene `PyJWT`-Auth ohne Fremd-BaaS-Altlasten bereinigt, mit Planer 2.0, Wave-9/10A/10B/11-Modulen (Opt-in `brushed_graphite`, einheitlicher Hell/Dunkel-Modus, BMF-Reisepauschalen-Registry, Audit-Forensik, typisierter Wunschbericht-Builder), Wave-2/3-Erweiterungen (Enterprise Analytics, digitale Prüfprotokolle `TRBS 2121`/`Brandschutz`/`BGB/VOB`/`DGUV V3`, SüdWerk-2Y-Simulation, Capacitor `mobile-wrapper/`, 13 Hilfe-Wizards, NTP-DNS-SSRF-/SNTP-Hardening) sowie **17 einheitlich vertonten Walkthrough-Videos (`01–15` auf GitHub Pages + Fokus-Zoom `16–17` in der App)** ausgeliefert.
+- **Entwicklungsstand:** Seit **17.11.2025** aktiv entwickelt; zur Version **`v1.4.0`** (Dezember 2026) vollständig auf PostgreSQL 16 + Redis 7 + eigene `PyJWT`-Auth ohne Fremd-BaaS-Altlasten bereinigt, mit Planer 2.0, Wave-5D/9/10A/10B/11-Modulen (*Modernes Glas-Studio* `saas_modern`, neutrales Titanium *Brushed Graphite Satin-Chrom* `brushed_graphite`, durchgehender `5×5×2`-WCAG-AA-Kontrast, einheitlicher Hell/Dunkel-Modus, BMF-Reisepauschalen-Registry, Audit-Forensik, typisierter Wunschbericht-Builder), Wave-2/3-Erweiterungen (Enterprise Analytics, digitale Prüfprotokolle `TRBS 2121`/`Brandschutz`/`BGB/VOB`/`DGUV V3`, SüdWerk-2Y-Simulation, Capacitor `mobile-wrapper/`, 13 Hilfe-Wizards, NTP-DNS-SSRF-/SNTP-/Stempelfolge-Hardening) sowie **17 einheitlich vertonten Walkthrough-Videos (`01–15` auf GitHub Pages + Fokus-Zoom `16–17` in der App)** bereitgestellt.
 - **Praxiseinsatz:** **Bisher kein Langzeit-Praxiseinsatz in einem realen Produktivbetrieb.** Alle Nachweise stammen aus automatisierten Backend-/Frontend-Suiten, Vertragsprüfungen, Alembic-Rehearsal-Proben gegen eine Backup-Kopie, Zero-Leak-Scans sowie Live-Playwright-E2E- und Visual-Proof-Prüfungen gegen die Demo-Instanz.
 
 ---
@@ -18,9 +18,9 @@ Dieses Dokument gibt den tatsächlichen, nachweislich gelaufenen Prüf- und Reif
 python -m tests.contract_check
 pytest tests/unit/ tests/compatibility/ tests/security/ -o addopts= -p no:cacheprovider -q
 ```
-- **`contract_check`:** **445 mounted modules, 0 problems**.
-- **`pytest` (`v1.4.0`):** `[ausstehend: finaler Wave-4-Lauf]` *(Basis-Stand vor Wave-4-Final-Lauf wird nach Abschluss des End-to-End-Testlaufs mit exakten `passed`/`skipped`/`failed`-Werten eingesetzt).*
-- **Alembic-Kette:** Einzelner Kopf **`c0d1e2f3a4b5`** (**54 Migrationen** insgesamt; u. a. `z4d5e6f7a8b9` → `a6b7c8d9e0f1` → `b7c8d9e0f1a2` → `a8b9c0d1e2f3` → `b9c0d1e2f3a4` → `c8d9e0f1a2b3` → `d9e0f1a2b3c4` → `c0d1e2f3a4b5_help_scenarios_wizards.py`), inklusive Rehearsal-Probe auf Backup-Kopie (`run_migration.sh`), Schema-Drift-Prüfung (`check_schema_drift.py`) und DB-Role-Hardening (`harden_db_role.sh`: **13/13 Checks**).
+- **`contract_check`:** **446 mounted modules, 0 problems**.
+- **`pytest` (`v1.4.0`, Public-Staging):** **2.778 passed, 74 skipped, 3 deselected, 0 failed** (`tests/unit`, `tests/compatibility`, `tests/security` unter `-m "not performance"`; plus `4/4 passed` in `scripts/test_sync_from_private.py`).
+- **Alembic-Kette:** Einzelner Kopf **`d1e2f3a4b5c6`** (**55 Migrationen** insgesamt; u. a. `z4d5e6f7a8b9` → `a6b7c8d9e0f1` → `b7c8d9e0f1a2` → `c8d9e0f1a2b3` → `d9e0f1a2b3c4` → `a8b9c0d1e2f3` → `b9c0d1e2f3a4` → `c0d1e2f3a4b5` → `d1e2f3a4b5c6_drop_legacy_gps_requires_consent_check.py`), erfolgreich auf komplett leerer PostgreSQL-16-Datenbank (`alembic upgrade head`) sowie per `bootstrap_test_db.py --reset`, Schema-Drift-Prüfung (`check_schema_drift.py`) und DB-Role-Hardening (`harden_db_role.sh`: **13/13 Checks**) verifiziert.
 
 ### 2.2 Frontend (`frontend/`)
 ```sh
@@ -30,14 +30,14 @@ npx tsc --noEmit      # TypeScript strict
 npm run test:run      # Vitest Unit-Suite
 npm run build         # vite build + scripts/check-css.mjs
 ```
-- **Gemessene Ergebnisse (`v1.4.0`):**
-  - `npm run lint` (`--max-warnings 0`): `[ausstehend: finaler Wave-4-Lauf]`
-  - `tsc --noEmit`: `[ausstehend: finaler Wave-4-Lauf]`
-  - `vitest`: `[ausstehend: finaler Wave-4-Lauf]`
-  - `npm run build`: `[ausstehend: finaler Wave-4-Lauf]`
+- **Gemessene Ergebnisse (`v1.4.0`, Public-Staging):**
+  - `npm run lint` (`--max-warnings 0`): **0 Fehler / 0 Warnungen** (`exit 0`)
+  - `tsc --noEmit`: **0 TypeScript-Fehler** (`exit 0`; `mobile-wrapper/`: `tsc --noEmit` **0**, Vitest **1 Datei / 5 Tests passed**)
+  - `vitest`: **106 Testdateien passed, 702 Tests passed, 0 failed**
+  - `npm run build` (`vite build` + `check-css`): **exit 0** (`2.802` Module, Main-Chunk `1,970.46 kB < 2 MiB`, Workbox `3194.84 KiB`, `check-css: OK`)
 
 ### 2.3 Live-Verifikation, Screenshots & Walkthrough-Videos (`--mute-audio`, `1280×720`)
-- **Live-Demo Playwright-Audit:** `[ausstehend: finaler Wave-4-Lauf]` (Wave 10A/10B/11, Planer 2.0 und Wave-2/3-Prüfungen laufen vor Release mit `console_errors=0`, `page_errors=0`, `5xx=0`).
+- **Playwright Theme- & Kontrast-Gate (`e2e-visual/theme-matrix-wcag.spec.ts`):** **8/8 passed** im aktuellen Public-Staging-Lauf; ergänzender Wave-5D-Vollmatrix-Lauf über alle **50** Kombinationen (`5` UI-Varianten × `5` Presets × `Light/Dark`) × `6` Routen mit **0 WCAG-Kontrastverstößen** und Sichtprüfung ausgewählter Desktop-/Mobil-Screenshots. *(Hinweis: Nach Design-Feinschliff in Wave 5D stehen frische Neuaufnahmen der Videos `01–17` im finalen Design optional an.)*
 - **Walkthrough-Videos:** **17 einheitlich vertonte Studio-Videos (`.webm` / `.mp4`)** in der App (`01–15` direkt auf GitHub Pages + Fokus-Zoom `16–17` `planer-wochenplan` und `planer-serien-phasen`, `1280×720` VP9 + `48 kHz` Stereo Opus).
 
 ### 2.4 Sicherheits-, Abhängigkeits- & Zero-Leak-Hygiene-Gate

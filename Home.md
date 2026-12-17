@@ -11,7 +11,7 @@ Veröffentlicht unter der **Elastic License 2.0 (ELv2)**: kostenfrei für den in
 > **Stand vor produktivem Einsatz:**
 > TimeStamps wird seit **November 2025** aktiv entwickelt (erster Commit **17.11.2025**, **320 Entwicklungs-Commits** über 12 Monate bis zum Clean-Room-Export im Dezember 2026).
 >
-> Alle bisherigen Prüfungen erfolgten **ausschließlich codeseitig und automatisiert** in Entwicklungs- und isolierten Demo-Umgebungen (Unit-, Security- und Kompatibilitätstests, Router-/Service-/Repo-Vertragstests, Alembic-Migrationsproben, Zero-Leak-Scans sowie Headless-Playwright- und Demo-Smoke-Tests).
+> Alle bisherigen Prüfungen erfolgten **automatisiert sowie visuell über Playwright-Screenshot-Audits** in Entwicklungs- und isolierten Demo-Umgebungen (Unit-, Security- und Kompatibilitätstests, Router-/Service-/Repo-Vertragstests, Leere-DB- und Rehearsal-Alembic-Proben, Zero-Leak-Scans sowie Headless-Playwright-Visual-Checks).
 >
 > Es hat **bisher kein Langzeit-Praxiseinsatz in einem realen Produktivbetrieb** mit laufenden monatlichen Lohn- und Stempelabrechnungen stattgefunden. Vor einem produktiven Rollout werden ein begleiteter Pilot- bzw. Parallelbetrieb sowie eine eigene rechtliche, datenschutzrechtliche und steuerliche (GoBD/ArbZG) Prüfung empfohlen.
 
@@ -115,6 +115,6 @@ Ergänzend zum obigen Kernstand bildet dieses Repository folgende Ausbaustufen a
 - **Wave 2/3 (`v1.4.0`) — Enterprise Analytics, Digitale Prüfprotokolle, SüdWerk-2Y-Demo & Mobile-Wrapper:**
   - **Enterprise Analytics (`/auswertung`):** Neue Auswertungs-Tabs für *Feldzeit* (`/api/v1/analytics/feldzeit`), *Betriebsstatistik* (`/api/v1/analytics/betriebsstatistik`), *DSGVO-Konformität* (`/api/v1/analytics/dsgvo-konformitaet`), *Leistungsnachweis* (inkl. BMF-Pauschalen) und *Arbeitsnachweis* (`EFZG > 42 Tage`-Hinweis).
   - **Digitale Handwerker-Prüfprotokolle (`/auftraege`, `/api/v1/pruefprotokolle/*`):** Vorlagen für `TRBS 2121` (Gerüstbau), Baustellen-Brandschutz/Heißarbeiten, `BGB/VOB`-Abnahmeprotokoll und `DGUV V3` mit Pflichtfeld-Validierung, automatischem Sperrvermerk und PDF-Export.
-  - **SüdWerk-2Y-Simulation & 13 Hilfe-Wizards (`help_scenarios`):** 2-Jahres-Demo-Seed (105 Mitarbeitende) und datenbankgestützte interaktive Wizards (`Migration c0d1e2f3a4b5`).
+  - **SüdWerk-2Y-Simulation & 13 Hilfe-Wizards (`help_scenarios`):** 2-Jahres-Demo-Seed (105 Mitarbeitende) und datenbankgestützte interaktive Wizards (`Migration d1e2f3a4b5c6`, 55 Migrationen).
   - **Capacitor Mobile-Wrapper (`mobile-wrapper/`):** Optionale iOS-/Android-Shell mit Biometrie-Sperre, Hardware-Keychain/Keystore, Foreground-Only-GPS und doppelt redigiertem Crash-Reporting (`POST /api/v1/client-errors`).
 - **Sicherheitshärtung (`v1.4.0`):** Migration auf `PyJWT[crypto] >= 2.15.1` (`0` bekannte npm-/Dependabot-Schwachstellen), NTP-DNS-SSRF-/DNS-Rebinding-Schutz & strenge SNTP-Validierung (`zeitserver_service.py`), lückenlose ArbZG-§5-Ruhezeitprüfung bei `pause_ende` sowie striktes Stempeluhr-Modul-Flag-Gate (`403 MODUL_STEMPELUHR_AUS`).
