@@ -94,3 +94,16 @@ Alle **13 einheitlich mit Studio-Stimme vertonten Bildschirmabläufe** (48 kHz O
 - [API-Referenz](API-Referenz)
 - [Self-Hosting & Installation](Self-Hosting-und-Installation)
 - [Test- & Qualitätsstand](Test-und-Qualitaetsstand)
+
+---
+
+## Erweiterungen aus Wave 9, Wave 10B, Wave 11 & Planer 2.0
+
+Ergänzend zum obigen Kernstand bildet dieses Repository folgende Ausbaustufen ab (Details im Repo unter `DESIGN.md`, `docs/SYSTEM_CHECKLIST_UND_ABDECKUNG.md` und `docs/features/planer-2-arbeitsplatz-spec.md`):
+
+- **Wave 9 — Opt-in Oberflächen-Variante `brushed_graphite` (Prototyp):** Schaltbare 5. UI-Variante unter *Einstellungen → Design & Kunden-Branding* (`theme/brushedGraphite.ts` + `.css`, Migration `c8d9e0f1a2b3` für den `ui_variant`-CHECK-Constraint). Rendert stets auf Dunkelbasis mit umschaltbarer Tiefe (*Satin* vs. *Graphit*), feiner Canvas-Bürstung, Chrom-Lichtkante und kontrastgeprüften (`>= 4,5:1`) Status-Tokens — die 4 Standardvarianten bleiben unverändert.
+- **Wave 10B — BMF-Reisepauschalen-Registry & Export-Prüfung:** Stichtagsversionierte Registry der Verpflegungs- und Übernachtungspauschalen (`GET /api/v1/vma/aktualitaet`, `GET /api/v1/aussendienst/vma-pauschalen`, `POST /api/v1/vma/sync`, `POST /api/v1/vma/aktualitaet/bestaetigen`, Migration `d9e0f1a2b3c4`), Admin-Jahresbestätigung (`BmfPauschalenCard`) und automatische Hinweisprüfung im Leistungsnachweis sowie vor Exporten (*„Aktualität der BMF-Auslandspauschalen prüfen — Standard ohne Gewähr“*).
+- **Wave 11 — Audit-Forensik & Wunschbericht-Builder:**
+  - **Audit-Forensik (`/audit`, `GET /api/v1/audit/forensik`):** Zeitstempel-korrelierte Zeitachse über Stempel, Stornos, Korrekturen, 4-Augen-Freigaben, Sätze, Zeitmodelle, Stammdaten, Konten und Abschlüsse inklusive 8 deterministischer Anomalie-Marker (Icon + Form + Text, u. a. `NACH_FESTSCHREIBUNG`, `RUECKWIRKEND`, `SPAET_ERFASST`, `DRIFT_SPITZE`, `NACHTSTEMPEL`, `EIGENENTSCHEID`, `HAEUFUNG_STORNO`, `HAEUFUNG_KORREKTUREN`), lesbar für `admin` und `pruefer_readonly`.
+  - **Wunschbericht-Builder (`/auswertung`, `/api/v1/analytics/wunschbericht/*`):** Vollständig typisierter Berichts-Builder mit whitelisted Spalten, Filtern und Gruppierungen (max. 366 Tage, null Roh-SQL, strikte `tenant_id`-Isolation) sowie CSV-/XLSX-/PDF-Export mit GoBD-Hinweiskopf.
+- **Planer 2.0 (Dispositions-Arbeitsplatz `/planer`):** Überarbeitete Plantafel mit Horizont-Umschalter (*Woche / 2 Wochen / Monat*), Auftrags-Dock, Ressourcen-Spuren (Mitarbeiter, Kolonne als Aggregat, Fahrzeug, Maschine), Bestätigen-vor-Speichern-Aktionsleiste, Atomar-Batch (`POST /api/v1/planungstafel/zuweisung`), 11h-Ruhezeitprüfung inklusive Vortag und weicher Wegezeit-Warnung (`< 30 min`). Siehe [Ressourcenplaner, Kolonnen & Sätze](Ressourcenplaner-und-Kolonnen).

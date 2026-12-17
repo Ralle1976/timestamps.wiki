@@ -13,6 +13,13 @@ Dieses Kapitel beschreibt Einsatzplanung, Kolonnensteuerung, Schichtzyklen, den 
 
 ![Ressourcenplaner mit Planungstafel SOLL und Kolonnen-Zuordnung](images/03-ressourcenplaner-kolonnen.png)
 
+### 1.1a Planer 2.0 — Dispositions-Arbeitsplatz (`/planer`)
+Der überarbeitete Dispositions-Arbeitsplatz (**Planer 2.0**) vereint Wochen-, 2-Wochen- und Monatsplanung in einer gemeinsamen Tafel ohne automatisches Speichern beim bloßen Ziehen (*Bestätigen-vor-Speichern*):
+- **Kalender-Horizonte & Markierungen:** Umschaltbar zwischen **Woche** (83 px/Tag mit `Slot · Auftrag`-Chips), **2 Wochen** (58 px/Tag) und **Monat** (22 px/Tag mit bis zu vier Schicht-Bändern). Woche und 2 Wochen beginnen stets montags, der Monat am 1.; ISO-Kalenderwochen, Wochenenden (Sa/So), Feiertage und die Heute-Spalte sind klar gekennzeichnet.
+- **Einklappbares Auftrags-Dock & Ressourcen-Spuren:** Links listet das Dock aktive/pausierte Aufträge mit Suche (Nummer/Name/Ort), Soll-/Ist-/Rest-Stunden-Balken und abgeleiteten *„bisher eingeplant“*-Qualifikationen/-Geräten. Die Tafel gruppiert Spuren für **Mitarbeiter**, **Kolonnen** (Aggregat-Spur ohne Doppelzählung in den Kopfsummen), **Fahrzeuge** und **Maschinen** samt integrierter **Fehlzeiten-Schublade**.
+- **Aktionsleiste, Schnellaktionen & Serien:** Oben steuern die klebende Aktionsleiste (`aria-live="polite"`) sowie Schnellaktionen (*„+ Einsatz / Serientermin“*, *„+ Projektphase planen“*, *„Entwürfe bestätigen“* via `POST /api/v1/planungstafel/einsaetze/bestaetigen`) jede Änderung mit Live-Vorschau vor dem Speichern.
+- **Atomarer Batch & erweiterte Konfliktprüfung (`POST /api/v1/planungstafel/zuweisung`):** Plant 1–50 Ziele über bis zu 62 Tage (max. 500 Einsätze) atomar in einem Request mit AuditLog-Eintrag (`zuweisung_einsaetze`). Genehmigte Abwesenheiten werden pro Tag übersprungen und transparent gemeldet; die Live- und Server-Prüfung umfasst neben harten Konflikten (`doppelbelegung`, `abwesenheit`, `maschinenkonflikt`, `auftrag_inaktiv`, `ruhezeit` inkl. `vortag_einsaetze` für den ersten Sichttag) auch den weichen Hinweis `wegezeit` (`< 30 Min.` Abstand zwischen zwei verschiedenen Aufträgen am selben Tag).
+
 ### 1.2 Bidirektionale Arbeitspläne (`/api/v1/arbeitsplaene`)
 - Ermöglicht die wechselseitige Planung sowohl aus **Mitarbeiter-Sicht** als auch aus **Auftrags-Sicht** (`AuftragWorkplanPutRequest` über `mitarbeiter_ids`, Zeitraum, Kolonne und `PlanStatus` wie `ENTWURF`), inklusive Konfliktprüfung und optionaler begründeter Ausnahmefreigabe.
 

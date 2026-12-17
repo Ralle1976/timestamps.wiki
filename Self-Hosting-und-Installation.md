@@ -15,7 +15,7 @@ TimeStamps ist für den vollständigen Eigenbetrieb auf einem eigenen Linux-Serv
 ## 2. 5-Minuten-Start mit `docker-compose.selfhost.yml`
 
 ```sh
-# 1. Repository klonen
+# 1. Repository klonen und in das App-Verzeichnis wechseln
 git clone https://github.com/Ralle1976/timestamps.git timestamps
 cd timestamps
 
