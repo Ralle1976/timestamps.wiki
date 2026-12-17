@@ -1,6 +1,6 @@
 # API-Referenz (TimeStamps FastAPI v1)
 
-Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/main.py`) extrahierte Übersicht aller **434 OpenAPI-Operationen** (`352` eindeutige Pfade) über **75 eingebundene Router-Aufrufe**.
+Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/main.py`) extrahierte Übersicht aller **478 OpenAPI-Operationen** (`388` eindeutige Pfade, **74 Tags**).
 
 ---
 
@@ -17,29 +17,32 @@ Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/m
 ## Inhaltsverzeichnis nach Modulen / Tags
 
 - [Abwesenheiten](#abwesenheiten) (6)
-- [Analytics](#analytics) (9)
+- [Analytics](#analytics) (15)
 - [Anträge](#antraege) (9)
 - [Arbeitspläne](#arbeitsplaene) (5)
 - [Arbeitsunfaelle (MS 15)](#arbeitsunfaelle-ms-15) (8)
 - [Arbeitszeitkalender](#arbeitszeitkalender) (6)
 - [Arbeitszeitkonto](#arbeitszeitkonto) (6)
-- [Audit Log](#audit-log) (8)
+- [Audit Log](#audit-log) (10)
 - [Auftrags-LV (GAEB)](#auftrags-lv-gaeb) (3)
 - [Aufträge](#auftraege) (7)
-- [Aussendienst (MS 14)](#aussendienst-ms-14) (4)
+- [Aussendienst (MS 14)](#aussendienst-ms-14) (6)
 - [Auth](#auth) (13)
 - [Bauakte (Wave 3A)](#bauakte-wave-3a) (10)
 - [Benachrichtigungen & i18n (§12.1 / §12.5)](#benachrichtigungen-i18n-12-1-12-5) (7)
+- [BMF-Pauschalen (Wave 10B)](#bmf-pauschalen-wave-10b) (3)
 - [Branchen (MS 13)](#branchen-ms-13) (4)
 - [Branding](#branding) (1)
+- [Client Telemetry](#client-telemetry) (2)
 - [Cockpit](#cockpit) (1)
 - [Data Breach (DSGVO)](#data-breach-dsgvo) (8)
 - [DATEV](#datev) (3)
-- [Einstellungen](#einstellungen) (13)
+- [Einstellungen](#einstellungen) (20)
 - [Export](#export) (12)
 - [GDPR/DSGVO](#gdpr-dsgvo) (10)
 - [GPS & OpenStreetMap](#gps-openstreetmap) (9)
 - [Health](#health) (4)
+- [Hilfe-Szenarien](#hilfe-szenarien) (6)
 - [Hinweise (MS 13)](#hinweise-ms-13) (6)
 - [Historie & Stichtag (§12.3)](#historie-stichtag-12-3) (3)
 - [Inbox & Nachbearbeitung (D1 / §12.2)](#inbox-nachbearbeitung-d1-12-2) (9)
@@ -54,13 +57,14 @@ Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/m
 - [Lohn-Export](#lohn-export) (9)
 - [Merkmale (Wave 5)](#merkmale-wave-5) (5)
 - [MFA](#mfa) (5)
-- [MiLoG](#milog) (1)
+- [MiLoG](#milog) (2)
 - [Monatsabschluss](#monatsabschluss) (10)
 - [Nachkalkulation](#nachkalkulation) (2)
 - [Passkeys (WebAuthn)](#passkeys-webauthn) (8)
 - [Pausenautomatik (MS 13)](#pausenautomatik-ms-13) (4)
 - [Planung](#planung) (39)
-- [Planungstafel](#planungstafel) (18)
+- [Planungstafel](#planungstafel) (24)
+- [Prüfprotokolle](#pruefprotokolle) (4)
 - [Regeln & Simulator (D2)](#regeln-simulator-d2) (3)
 - [Regieberichte (MS 14)](#regieberichte-ms-14) (7)
 - [Root](#root) (1)
@@ -92,13 +96,19 @@ Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/m
 
 | Methode | Pfad | RBAC / Schutz | Zweck |
 |---|---|---|---|
-| `GET` | `/api/v1/analytics/arbeitsnachweis` | Authentifizierter Benutzer (JWT / `X-API-Key`) · Mandant-isoliert | Zeitraum- und Mitarbeiter-Arbeitsnachweis (`json`, `csv`, `xlsx`, `pdf`). |
+| `GET` | `/api/v1/analytics/arbeitsnachweis` | Authentifizierter Benutzer (JWT / `X-API-Key`) · Mandant-isoliert | Zeitraum- und Mitarbeiter-Arbeitsnachweis (`json`, `csv`, `xlsx`, `pdf`, inkl. `EFZG > 42 Tage`-Hinweis). |
+| `GET` | `/api/v1/analytics/betriebsstatistik` | Authentifizierter Benutzer (JWT / `X-API-Key`) · Mandant-isoliert | Betriebsstatistik: Produktivität, Plan-SOLL vs. Stempel-IST, Rückstellungen, Kolonnen & Monate (`json`, `csv`, `xlsx`, `pdf`). |
+| `GET` | `/api/v1/analytics/dsgvo-konformitaet` | `require_admin_oder_pruefer` · Authentifizierter Benutzer (JWT) · Mandant-isoliert | DSGVO-Konformitätsauswertung (Art. 7 GPS, Art. 17, Art. 33/34, Fotos, PIN, Aufbewahrung; `json`, `csv`, `pdf`). |
 | `GET` | `/api/v1/analytics/export/csv` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | CSV-Monatsbericht (Semikolon, UTF-8-BOM, Dezimalkomma). |
 | `GET` | `/api/v1/analytics/export/datev` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | DATEV-Lohnartenexport (Normal-/Ueber-/Zuschlagsstunden). |
 | `GET` | `/api/v1/analytics/export/pdf` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | PDF-Monatsbericht (offline mit reportlab erzeugt). |
 | `GET` | `/api/v1/analytics/fehlzeiten` | Authentifizierter Benutzer (JWT / `X-API-Key`) · Mandant-isoliert | Fehlzeitenstatistik inkl. Krankenquote & Bradford-Faktor (`json`, `csv`, `xlsx`, `pdf`). |
+| `GET` | `/api/v1/analytics/feldzeit` | Authentifizierter Benutzer (JWT / `X-API-Key`) · Mandant-isoliert | Feldzeit-Statistik: Baustelle vs. Fahrtzeit (bezahlt/unbezahlt), km, VMA, 3-Monats-Frist & GPS-Quote (`json`, `csv`, `xlsx`, `pdf`). |
 | `GET` | `/api/v1/analytics/leistungsnachweis` | Authentifizierter Benutzer (JWT / `X-API-Key`) · Mandant-isoliert | Auftragsbezogener Leistungsnachweis (`laufend`, `abgeschlossen`, `alle` inkl. BMF-VMA). |
 | `GET` | `/api/v1/analytics/uebersicht` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | KPI-Kennzahlen + Verlaufsserie fuer Woche oder Monat. |
+| `GET` | `/api/v1/analytics/wunschbericht/spalten` | `require_admin_oder_pruefer` · Authentifizierter Benutzer (JWT) · Mandant-isoliert | Katalog der whitelisted Spalten, Filter und Gruppierungen für den Wunschbericht-Builder. |
+| `POST` | `/api/v1/analytics/wunschbericht` | `require_admin_oder_pruefer` · Authentifizierter Benutzer (JWT) · Mandant-isoliert | Typisierte Wunschbericht-Auswertung (0 Roh-SQL, max. 366 Tage, strikte `tenant_id`-Isolation). |
+| `POST` | `/api/v1/analytics/wunschbericht/export` | `require_admin_oder_pruefer` · Authentifizierter Benutzer (JWT) · Mandant-isoliert | Wunschbericht-Export als CSV, XLSX oder PDF inkl. GoBD-Hinweiskopf. |
 | `GET` | `/api/v1/analytics/zeitkarte` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Wochenzeitkarte oder Monatszeitkarte pro Mitarbeiter inkl. Lohn-Vorbereitungs-Summen. |
 | `GET` | `/api/v1/analytics/zeitkarte/pdf` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Druckfertiges A4-PDF der Zeitkarte (Rohstempel oder Bewertet) inkl. Unterschriftszeilen. |
 
@@ -168,10 +178,12 @@ Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/m
 | `GET` | `/api/v1/audit/bereich/{bereich}` | Authentifizierter Benutzer (JWT) | Aenderungshistorie fuer einen konkreten Fachbereich (neueste zuerst). |
 | `GET` | `/api/v1/audit/chain` | `require_admin_oder_pruefer` · Authentifizierter Benutzer (JWT) | Get audit log entries with hash-chain information |
 | `GET` | `/api/v1/audit/entry/{entry_id}` | `require_admin_oder_pruefer` · Authentifizierter Benutzer (JWT) | Get detailed information for a specific audit log entry |
+| `GET` | `/api/v1/audit/forensik` | `require_admin_oder_pruefer` · Authentifizierter Benutzer (JWT) · Mandant-isoliert | Zeitstempel-korrelierte Forensik-Zeitachse inkl. 8 deterministischer Anomalie-Marker. |
 | `GET` | `/api/v1/audit/health` | `require_admin_oder_pruefer` · Authentifizierter Benutzer (JWT) | Quick health check of audit log integrity |
 | `POST` | `/api/v1/audit/manual-check` | Verwaltung / Leitung (`admin`, `kolonnenführer`, `projektleiter`, `disponent`) · Authentifizierter Benutzer (JWT) | Manually trigger integrity check and log results |
 | `GET` | `/api/v1/audit/objekt/{entitaet_typ}/{entitaet_id}` | `require_admin_oder_pruefer` · Authentifizierter Benutzer (JWT) | Vollstaendige Aenderungshistorie eines Objekts (neueste zuerst). |
 | `GET` | `/api/v1/audit/suche` | `require_admin_oder_pruefer` · Authentifizierter Benutzer (JWT) | Zeitbereichs- & Volltextsuche ueber `audit_log` und `audit_change_history`. |
+| `GET` | `/api/v1/audit/verfahrensdokumentation` | `require_admin_oder_pruefer` · Authentifizierter Benutzer (JWT) · Mandant-isoliert | Dynamische GoBD-/BetrVG-Verfahrensdokumentation (`json` oder `markdown` Download). |
 | `GET` | `/api/v1/audit/verify-integrity` | `require_admin_oder_pruefer` · Authentifizierter Benutzer (JWT) | Verify integrity of the audit log hash-chain |
 
 ## Auftrags-LV (GAEB)
@@ -201,7 +213,9 @@ Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/m
 | `GET` | `/api/v1/aussendienst/buchungen/{zeitbuchung_id}` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Aussendienst-Felder zur Auftragsbuchung; null wenn keine existiert. |
 | `PUT` | `/api/v1/aussendienst/buchungen/{zeitbuchung_id}` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Aussendienst-Felder speichern (upsert, absent = Feld bleibt). |
 | `GET` | `/api/v1/aussendienst/buchungen/{zeitbuchung_id}/vorschlag` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | VMA-Vorschlag aus der Buchungsdauer (R 9.11 LStR). |
+| `GET` | `/api/v1/aussendienst/dreimonatsfrist` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Prüft die 3-Monats-Frist für steuerfreie VMA (§ 9 Abs. 4a Satz 6 EStG) inkl. 28-Tage-Reset. |
 | `GET` | `/api/v1/aussendienst/status` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Modul-Status fuer alle Rollen (Frontend-Gating ohne 403-Rauschen). |
+| `GET` | `/api/v1/aussendienst/vma-pauschalen` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Stichtagsversionierte BMF-Verpflegungs- und Übernachtungspauschalen inkl. Aktualitätswarnung. |
 
 ## Auth
 
@@ -248,6 +262,14 @@ Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/m
 | `POST` | `/api/v1/notifications/test-dispatch` | Authentifizierter Benutzer (JWT) | Trigger test Web-Push or Email fallback (emails strictly blocked in DEMO_MODE). |
 | `GET` | `/api/v1/notifications/vapid-public-key` | Authentifizierter Benutzer (JWT) | Return configured VAPID public key (never exposes private key). |
 
+## BMF-Pauschalen (Wave 10B)
+
+| Methode | Pfad | RBAC / Schutz | Zweck |
+|---|---|---|---|
+| `GET` | `/api/v1/vma/aktualitaet` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Zustand der BMF-Pauschalen für einen Zeitraum (max. 366 Tage) vor Auswertung und Export. |
+| `POST` | `/api/v1/vma/aktualitaet/bestaetigen` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Jahres-Bestätigung genau dieses BMF-Tabellenstandes durch den Admin (inkl. Audit-Eintrag). |
+| `POST` | `/api/v1/vma/sync` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Lädt einen BMF-Tabellenstand via `BMF_PAUSCHALEN_QUELLE_URL` (`https://`) oder JSON-Upload. |
+
 ## Branchen (MS 13)
 
 | Methode | Pfad | RBAC / Schutz | Zweck |
@@ -262,6 +284,13 @@ Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/m
 | Methode | Pfad | RBAC / Schutz | Zweck |
 |---|---|---|---|
 | `GET` | `/api/v1/branding` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Aktives Mandanten-Branding inklusive verfuegbarer Presets fuer alle Mandanten-Nutzer. |
+
+## Client Telemetry
+
+| Methode | Pfad | RBAC / Schutz | Zweck |
+|---|---|---|---|
+| `POST` | `/api/v1/client-errors` | Öffentlich / Rate-Limited (`30/min`) | Batch-Ingest für Mobile-Wrapper- und Client-Fehlerberichte (`202 Accepted`, doppelte PII-Redaktion). |
+| `POST` | `/api/v1/telemetry/client-errors` | Öffentlich (optional JWT) / Rate-Limited | Sanitisierte Frontend-Client-Error-Telemetrie mit Breadcrumbs (`202 Accepted`, PII-bereinigt). |
 
 ## Cockpit
 
@@ -297,8 +326,12 @@ Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/m
 | `GET` | `/api/v1/settings/aussendienst` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Modul-Flag + verfuegbare Branchen-Presets. |
 | `PUT` | `/api/v1/settings/aussendienst` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Aussendienst Pro ein-/ausschalten (Default AUS, opt-in). |
 | `POST` | `/api/v1/settings/aussendienst/preset/{key}` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Branchen-Preset anwenden (setzt das Modul-Flag vor). |
+| `GET` | `/api/v1/settings/arbzg` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Effektive ArbZG-Auswertungszeitzone lesen (Default `Europe/Berlin`). |
+| `PUT` | `/api/v1/settings/arbzg` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | ArbZG-Auswertungszeitzone setzen (IANA-validiert, Audit-Eintrag). |
 | `GET` | `/api/v1/settings/branding` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Aktuelles Mandanten-Branding und Theme-Presets. |
 | `PUT` | `/api/v1/settings/branding` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Mandanten-Branding und Theme-Preset speichern (inkl. WCAG-AA-Kontrastprüfung). |
+| `GET` | `/api/v1/settings/clock-drift` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Clock-Drift-Warn- und Blockschwellen lesen. |
+| `PUT` | `/api/v1/settings/clock-drift` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Clock-Drift-Policy speichern (Audit-Eintrag). |
 | `DELETE` | `/api/v1/settings/mail` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Back to the server defaults. |
 | `GET` | `/api/v1/settings/mail` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Stored mail server settings (without the password). |
 | `PUT` | `/api/v1/settings/mail` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Store the mail server (upsert). smtp_password absent = keep the stored |
@@ -307,6 +340,9 @@ Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/m
 | `PUT` | `/api/v1/settings/mfa-policy` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | 2FA-Pflicht setzen: Schalter + Rollenliste (Rollen werden gegen das |
 | `GET` | `/api/v1/settings/mindestlohn` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | The tenant's threshold and the effective value. |
 | `PUT` | `/api/v1/settings/mindestlohn` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Set the threshold; null = server default. |
+| `GET` | `/api/v1/settings/zeitquelle` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Zeitquelle (`server` / `ntp`) und öffentliche NTP-Server des Mandanten lesen. |
+| `PUT` | `/api/v1/settings/zeitquelle` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Zeitquelle & NTP-Hosts speichern inkl. Cache-Invalidierung und GoBD-Audit. |
+| `POST` | `/api/v1/settings/zeitquelle/test` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Live-NTP-Synchronisationsprüfung inkl. DNS-SSRF-/SNTP-Validierung. |
 
 ## Export
 
@@ -362,6 +398,17 @@ Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/m
 | `GET` | `/api/v1/ping` | Öffentlich (Health/Info) | Simple ping endpoint for API health check |
 | `GET` | `/health` | Öffentlich (Health/Info) | Health Check für Load Balancer / Monitoring |
 | `GET` | `/ready` | Öffentlich (Health/Info) | Readiness Check - prüft DB-Verbindung |
+
+## Hilfe-Szenarien
+
+| Methode | Pfad | RBAC / Schutz | Zweck |
+|---|---|---|---|
+| `GET` | `/api/v1/help/scenarios` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Listet globale und mandanteneigene interaktive Hilfe-Szenarien (Filter nach Modul/Kategorie/Rolle). |
+| `GET` | `/api/v1/help/scenarios/{scenario_id_or_slug}` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Lädt ein Hilfe-Szenario inkl. sortierter Wizard-Schritte per UUID oder Slug. |
+| `POST` | `/api/v1/help/scenarios` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Legt ein mandantenspezifisches Hilfe-Szenario inkl. AuditLog an. |
+| `PATCH` | `/api/v1/help/scenarios/{scenario_id}` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Aktualisiert Metadaten eines mandanteneigenen Hilfe-Szenarios. |
+| `PUT` | `/api/v1/help/scenarios/{scenario_id}/steps` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Ersetzt die geordneten Wizard-Schritte eines mandanteneigenen Szenarios. |
+| `DELETE` | `/api/v1/help/scenarios/{scenario_id}` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Löscht ein mandanteneigenes Hilfe-Szenario inkl. Audit-Protokollierung. |
 
 ## Hinweise (MS 13)
 
@@ -537,6 +584,7 @@ Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/m
 
 | Methode | Pfad | RBAC / Schutz | Zweck |
 |---|---|---|---|
+| `GET` | `/api/v1/milog/aktualitaet` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Prüft die Mandanten-Prüfschwelle gegen die DE-Mindestlohn-Staffel (2026: 13,90 € / 2027: 14,60 €). |
 | `GET` | `/api/v1/milog/status` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | MiLoG-Status (§2 Unterschreitung, §17 Aufzeichnung) für einen |
 
 ## Monatsabschluss
@@ -637,8 +685,11 @@ Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/m
 | `PUT` | `/api/v1/planungstafel/ansichten/{ansicht_id}` | `require_planer` · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | update_ansicht |
 | `GET` | `/api/v1/planungstafel/board` | `require_planer` · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | get_board |
 | `POST` | `/api/v1/planungstafel/einsaetze` | `require_planer` · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | create_einsatz |
+| `POST` | `/api/v1/planungstafel/einsaetze/bestaetigen` | `require_planer` · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Entwürfe der Tafel atomar bestätigen (`geplant` → `bestaetigt`). |
 | `PUT` | `/api/v1/planungstafel/einsaetze/{einsatz_id}` | `require_planer` · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | update_einsatz |
 | `POST` | `/api/v1/planungstafel/einsaetze/{einsatz_id}/storno` | `require_planer` · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | storno_einsatz |
+| `GET` | `/api/v1/planungstafel/ersatzvorschlag` | `require_planer` · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | 1-Klick-Ersatz-Assistent: freie Mitarbeitende für einen Konflikt-Einsatz ermitteln. |
+| `GET` | `/api/v1/planungstafel/hinweise` | `require_planer` · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Bedienpflicht-, Wegezeit- und Horizont-Hinweise für einen Planungszeitraum. |
 | `GET` | `/api/v1/planungstafel/maschinen` | `require_planer` · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | list_maschinen |
 | `POST` | `/api/v1/planungstafel/maschinen` | `require_planer` · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | create_maschine |
 | `DELETE` | `/api/v1/planungstafel/maschinen/{maschine_id}` | `require_planer` · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | deaktiviere_maschine |
@@ -649,6 +700,18 @@ Vollständige, direkt aus dem aktiven Router-Mount (`app/api/v1/api.py` + `app/m
 | `PUT` | `/api/v1/planungstafel/monitor/pin` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | set_monitor_pin |
 | `POST` | `/api/v1/planungstafel/monitor/pin/verify` | Authentifiziert / Mandant-isoliert | verify_monitor_pin |
 | `POST` | `/api/v1/planungstafel/monitor/token` | Tenant-Admin (`admin`) · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Geraete-Token erzeugen. Der Klartext geht genau einmal heraus — |
+| `POST` | `/api/v1/planungstafel/ressourcen` | `require_planer` · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Fahrzeug-/Maschinen-Schnellanlage direkt aus der Planungstafel. |
+| `POST` | `/api/v1/planungstafel/woche-kopieren` | `require_planer` · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Woche-auf-Woche kopieren (`dry_run`-Vorschau oder Echtlauf inkl. Konfliktprüfung & Audit). |
+| `POST` | `/api/v1/planungstafel/zuweisung` | `require_planer` · Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Atomarer Batch-Endpunkt für Planer-2.0-Zuweisungen (1–50 Ziele, bis 62 Tage, Ruhe-/Wegezeitprüfung). |
+
+## Prüfprotokolle
+
+| Methode | Pfad | RBAC / Schutz | Zweck |
+|---|---|---|---|
+| `GET` | `/api/v1/pruefprotokolle/vorlagen` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Alle typisierten Handwerker-Prüfprotokoll-Vorlagen (`TRBS 2121`, Brandschutz, `BGB/VOB`, `DGUV V3`). |
+| `GET` | `/api/v1/pruefprotokolle/vorlagen/{schluessel}` | Authentifizierter Benutzer (JWT) · Mandant-isoliert (`tenant_id`) | Einzelne Prüfprotokoll-Vorlage anhand ihres Schlüssels laden. |
+| `POST` | `/api/v1/pruefprotokolle/pruefen` | Authentifizierter Benutzer (JWT, kein `pruefer_readonly`) · Mandant-isoliert (`tenant_id`) | Pflichtfelder, Checklisten-Antworten & automatische Sperrvermerke prüfen. |
+| `POST` | `/api/v1/pruefprotokolle/export/pdf` | Authentifizierter Benutzer (JWT, kein `pruefer_readonly`) · Mandant-isoliert (`tenant_id`) | Deterministisches A4-PDF für das geprüfte Protokoll erzeugen. |
 
 ## Regeln & Simulator (D2)
 

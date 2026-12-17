@@ -44,6 +44,9 @@ Produktiv-Secrets gehören ausschließlich in die lokale `.env` (gitignored) und
 | `FRONTEND_URL` / `BACKEND_CORS_ORIGINS` | Erlaubte Origin-URLs | z. B. `https://zeit.example.com` |
 | `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASSWORD` | Optional für Self-Service-Passwort-Reset | Ohne `SMTP_HOST` antwortet Reset mit `202` (`email_not_configured`); `SMTP_ALLOW_PRIVATE_HOSTS` im Mehrmandantenbetrieb auf `false` lassen |
 | `DEFAULT_MINDESTLOHN_EUR` | MiLoG-Fallback-Wert | Standard `13.90` (jährlich prüfen) |
+| `TRUSTED_PROXY_CIDRS` | Kommagetrennte CIDR-Liste vertrauenswürdiger Reverse-Proxies | Ergänzt Loopback-/Privatnetze beim Auslesen von `X-Forwarded-For` für Rate-Limits |
+| `NTP_SERVER` / `NTP_ALLOW_PRIVATE_HOSTS` | Standard-NTP-Zeitserver & SSRF-Schutz | `NTP_ALLOW_PRIVATE_HOSTS=false` (Standard) blockiert private/Multicast-Ziele nach DNS-Auflösung gegen Rebinding |
+| `BMF_PAUSCHALEN_QUELLE_URL` | Optionale `https://`-Quelle für den BMF-Pauschalen-Sync | Für `POST /api/v1/vma/sync` (`quelle: "url"`); ohne URL bleibt manueller JSON-Upload aktiv |
 
 ---
 

@@ -27,13 +27,13 @@ Unter **Disposition & Einsatz → Kolonnen & Mitarbeiter** (`/teams`) sehen Kolo
 
 ---
 
-## Schritt 3: Multi-Kolonne im Ressourcenplaner & Einsatzplanung (`/planer`)
+## Schritt 3: Multi-Kolonne im Planer 2.0 & Einsatzplanung (`/planer`)
 
-Auf Großbaustellen greifen mehrere Kolonnen ineinander (z. B. *Hochbau Team Nord* + *Tiefbau Team Süd* auf demselben Auftrag oder gestaffelten Wochenschichten). Unter **Disposition & Einsatz → Einsatzplaner** (`/planer`) koordinieren Kolonnenführer und Disposition den Multi-Kolonnen-Einsatz:
+Auf Großbaustellen greifen mehrere Kolonnen ineinander (z. B. *Hochbau Team Nord* + *Tiefbau Team Süd* auf demselben Auftrag oder gestaffelten Wochenschichten). Unter **Disposition & Einsatz → Einsatzplaner** (`/planer`) koordinieren Kolonnenführer und Disposition den Multi-Kolonnen-Einsatz im **Planer 2.0**:
 
-1. **Planungstafel (SOLL):** Zeigt alle Mitarbeiter zeilenweise mit ihrer Kolonnen-Zugehörigkeit (z. B. *Anna Schmidt — Hochbau Team Nord*, *Jan Hoffmann — Tiefbau Team Süd*) und markiert Konflikte durch Urlaub (`U`), Krankheit (`K` / `KO`), Doppelbelegungen oder fehlende Zertifikate.
-2. **Zeithorizont & Filter:** Wechseln Sie nahtlos zwischen **1 Woche**, **2 Wochen**, **4 Wochen** und **Monat**; mit **„Nur Konflikte“** blenden Sie sofort kritische Lücken ein.
-3. **Arbeitspläne & Ressourcen:** Über die Reiter oben rechts öffnen Sie auftrags-/mitarbeiterbezogene **Arbeitspläne**, die **Urlaubs- & Fehlzeiten-Matrix**, **Kapazität & Serien** sowie **Ressourcen** (Geräte/Fahrzeuge/Teams) oder erstellen eine saubere **Druck-/PDF-Ansicht** für die Baustellenbesprechung.
+1. **Zeithorizonte & Auftrags-Dock:** Wechseln Sie oben nahtlos zwischen **Woche**, **2 Wochen** und **Monat** (Montagsstart bzw. Monats-1., ISO-KW, Sa/So & Feiertage). Links listet das einklappbare **Auftrags-Dock** offene Baustellen mit Soll-/Ist-/Rest-Stunden-Balken für die direkte Drag-&-Drop-Zuweisung.
+2. **Ressourcen-Spuren & Fehlzeiten-Schublade:** Die Tafel gruppiert Spuren für **Mitarbeiter**, **Kolonnen** (als Aggregat-Spur ohne Doppelzählung), **Fahrzeuge** und **Maschinen** samt integrierter **Fehlzeiten-Schublade** und Live-Warnungen bei Doppelbelegung, Urlaub/Krankheit, 11h-Ruhezeit (inkl. Vortag) und Wegezeit (`< 30 Min.`).
+3. **Bestätigen-vor-Speichern, Woche kopieren & Ersatz-Assistent:** Änderungen werden erst über die klebende Aktionsleiste bestätigt (`POST /api/v1/planungstafel/zuweisung` / `einsaetze/bestaetigen`). Wiederkehrende Einsätze übernehmen Sie per **Woche kopieren** (mit Vorschau) oder lösen Ausfälle über den **1-Klick-Ersatz-Assistenten**.
 
 ![Ressourcenplaner mit Multi-Kolonnen-Zuordnung, Abwesenheits-Markern und Konfliktfilter](images/20-kolonne-multikolonne-planer.png)
 
