@@ -6,7 +6,7 @@ Dieses Dokument gibt den tatsächlichen, nachweislich gelaufenen Prüf- und Reif
 
 ## 1. Ehrliche Reifegrad-Einordnung
 
-- **Entwicklungsstand:** Seit **17.11.2025** aktiv entwickelt; zur Version **`v1.4.0`** (Dezember 2026) vollständig auf PostgreSQL 16 + Redis 7 + eigene `PyJWT`-Auth ohne Fremd-BaaS-Altlasten bereinigt, mit Planer 2.0, Wave-5D/9/10A/10B/11-Modulen (*Modernes Glas-Studio* `saas_modern` + *Büro-Smaragd* als Standard-Theme, neutrales Titanium *Brushed Graphite Satin-Chrom* `brushed_graphite`, durchgehender `5×5×2`-WCAG-AA-Kontrast, einheitlicher Hell/Dunkel-Modus, BMF-Reisepauschalen-Registry, Audit-Forensik, typisierter Wunschbericht-Builder), Wave-2/3-Erweiterungen (Enterprise Analytics, digitale Prüfprotokolle `TRBS 2121`/`Brandschutz`/`BGB/VOB`/`DGUV V3`, SüdWerk-2Y-Simulation, Capacitor `mobile-wrapper/`, 13 Hilfe-Wizards, NTP-DNS-SSRF-/SNTP-/Stempelfolge-Hardening) sowie **19 einheitlich vertonten Walkthrough-Videos (`01, 13, 16–19` frisch im Standard-Design *Modernes Glas-Studio + Büro-Smaragd*, `02–12` & `14–15` mit UI-Stand-Hinweis in vorheriger Optik bis zum Feature-Freeze; alle `01–19` in `/hilfe` & `/demo-videos`, `01–15` zusätzlich auf GitHub Pages)** bereitgestellt.
+- **Entwicklungsstand:** Seit **17.11.2025** aktiv entwickelt; zur Version **`v1.4.0`** (Dezember 2026) vollständig auf PostgreSQL 16 + Redis 7 + eigene `PyJWT`-Auth ohne Fremd-BaaS-Altlasten bereinigt, mit Planer 2.0, Wave-5D/9/10A/10B/11-Modulen (*Modernes Glas-Studio* `saas_modern` + *Büro-Smaragd* als Standard-Theme, neutrales Titanium *Brushed Graphite Satin-Chrom* `brushed_graphite`, durchgehender `5×5×2`-WCAG-AA-Kontrast, einheitlicher Hell/Dunkel-Modus, BMF-Reisepauschalen-Registry, Audit-Forensik, typisierter Wunschbericht-Builder), Wave-2/3-Erweiterungen (Enterprise Analytics, digitale Prüfprotokolle `TRBS 2121`/`Brandschutz`/`BGB/VOB`/`DGUV V3`, SüdWerk-2Y-Simulation, Capacitor `mobile-wrapper/`, 13 Hilfe-Wizards, NTP-DNS-SSRF-/SNTP-/Stempelfolge-Hardening `#92`–`#99`) sowie **19 einheitlich vertonten Walkthrough-Videos (`01, 13, 16–19` frisch im Standard-Design *Modernes Glas-Studio + Büro-Smaragd*, `02–12` & `14–15` mit UI-Stand-Hinweis in vorheriger Optik bis zum Feature-Freeze; alle `01–19` in `/hilfe`, `/demo-videos` und auf GitHub Pages)** bereitgestellt.
 - **Praxiseinsatz:** **Bisher kein Langzeit-Praxiseinsatz in einem realen Produktivbetrieb.** Alle Nachweise stammen aus automatisierten Backend-/Frontend-Suiten, Vertragsprüfungen, Alembic-Rehearsal-Proben gegen eine Backup-Kopie, Zero-Leak-Scans sowie Live-Playwright-E2E- und Visual-Proof-Prüfungen gegen die Demo-Instanz.
 
 ---
@@ -30,15 +30,15 @@ npx tsc --noEmit      # TypeScript strict
 npm run test:run      # Vitest Unit-Suite
 npm run build         # vite build + scripts/check-css.mjs
 ```
-- **Gemessene Ergebnisse (`v1.4.0`, Public-Staging nach Sync von `8a0b6fd`):**
+- **Gemessene Ergebnisse (`v1.4.0`, Public-Repo nach Sync von `554dde2` / `#92`–`#99`):**
   - `npm run lint` (`--max-warnings 0`): **0 Fehler / 0 Warnungen** (`exit 0`)
   - `tsc --noEmit` (via `npm run build`): **0 TypeScript-Fehler** (`exit 0`; `mobile-wrapper/`: `tsc --noEmit` **0**, Vitest **1 Datei / 5 Tests passed**)
-  - `vitest`: Gesamt-Suite **106 Testdateien / 702 Tests passed** (vor Video-Update), plus frisch nach Sync auf Public-Staging **9 Testdateien / 80 Tests passed, 0 failed** (`wave5Features`, `wave7Features`, `quickDialAndMitarbeiter`, `theme/__tests__/*` inkl. `19`-Video- & `VideoGuidesSection`-Prüfungen)
-  - `npm run build` (`vite build` + `check-css`): **exit 0** (`2.802` Module, Main-Chunk `1,972.59 kB < 2 MiB`, Workbox `3197.00 KiB`, `check-css: OK`)
+  - `vitest`: **108 Testdateien / 734 Tests passed (0 failed)** (inkl. `timeEntryStore`, `quickStampDialConfig`, `quickStampDialLayout`, `wave5Features`, `wave7Features`, `theme/__tests__/*` & `VideoGuidesSection`)
+  - `npm run build` (`vite build` + `check-css`): **exit 0** (`2.806` Module, Main-Chunk `1,975.14 kB < 2 MiB`, Workbox `3199.90 KiB`, `check-css: OK`)
 
 ### 2.3 Live-Verifikation, Screenshots & Walkthrough-Videos (`--mute-audio`, `1280×720`)
 - **Playwright Theme- & Kontrast-Gate (`e2e-visual/theme-matrix-wcag.spec.ts`):** **8/8 passed**; ergänzender Wave-5D-Vollmatrix-Lauf über alle **50** Kombinationen (`5` UI-Varianten × `5` Presets × `Light/Dark`) × `6` Routen mit **0 WCAG-Kontrastverstößen** sowie Live-Screenshot- & HTTP-200-Prüfung auf `/demo-videos` (mit allen 19 Videos + Hinweisbanner). *(Hinweis: Nach finalem Feature-Freeze folgen Neuaufnahmen der älteren Videos `02–12` und `14–15` im Standard-Design.)*
-- **Walkthrough-Videos:** **19 einheitlich vertonte Studio-Videos (`.webm` / `.mp4`)** in der App (`01, 13, 16–19` frisch im Standard-Design *Modernes Glas-Studio + Büro-Smaragd* inkl. Fokus-Zoom `planer-wochenplan`, `planer-serien-phasen`, `ersatz-assistent` und `schichten-auswertung`, `02–12` & `14–15` als älterer UI-Stand gekennzeichnet, `01–15` auch im GitHub-Pages-Player; `1280×720` VP9 + `48 kHz` Stereo Opus).
+- **Walkthrough-Videos:** **19 einheitlich vertonte Studio-Videos (`.webm` / `.mp4`)** in der App und im GitHub-Pages-Player (`01, 13, 16–19` frisch im Standard-Design *Modernes Glas-Studio + Büro-Smaragd* inkl. Fokus-Zoom `planer-wochenplan`, `planer-serien-phasen`, `ersatz-assistent` und `schichten-auswertung`, `02–12` & `14–15` als älterer UI-Stand gekennzeichnet; `1280×720` VP9/H.264 + `48 kHz` Stereo Opus/AAC).
 
 ### 2.4 Sicherheits-, Abhängigkeits- & Zero-Leak-Hygiene-Gate
 ```sh
